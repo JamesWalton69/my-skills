@@ -1,0 +1,21 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Secrets & credentials
+.env
+.env.*
+.secrets/
+credentials*.json
+*.pem
+*.key
+
+# Social-setup state or runtime artifacts
+social-setup/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
