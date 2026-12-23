@@ -1,6 +1,6 @@
 # my-skills
 
-A personal collection of reusable **Agent Skills** (`SKILL.md`) for social brand automation, faceless YouTube strategy & $0 code-driven video production, AI-assisted stream clipping, and bulk Google Drive → Google Photos uploads across **OpenCode**, **AntiGravity**, **Claude Code**, **Codex**, and **Gemini CLI**.
+A personal collection of reusable **Agent Skills** (`SKILL.md`) for social brand automation, faceless YouTube strategy & $0 code-driven video production, AI-assisted stream clipping, bulk Google Drive → Google Photos uploads, and lecture video → verified LaTeX PDF conversion across **OpenCode**, **AntiGravity**, **Claude Code**, **Codex**, and **Gemini CLI**.
 
 ---
 
@@ -12,6 +12,7 @@ A personal collection of reusable **Agent Skills** (`SKILL.md`) for social brand
 | **`faceless-youtube`** | Unified creator strategy & local video production skill combining `faceless-creator` (2026–2027 YPP compliance, market/RPM math, hooks, packaging, audits) and `faceless-shorts` ($0 code-rendered vertical Shorts in 6 visual styles using Three.js, headless Chrome, Kokoro TTS, Whisper timing, and FFmpeg). | [`skills/faceless-youtube/SKILL.md`](skills/faceless-youtube/SKILL.md) |
 | **`stream-clips`** | Finds top livestreams/VODs by topic, transcribes audio locally with Whisper, flags volume and chat spikes, selects viral moments (`reaction`, `skill`, `funny`, `reveal`, `take`, `tip`, `story`), and exports 9:16 captioned clips (`stack`, `crop`, `blur` at `-14 LUFS`) with `POSTING.md` metadata. | [`skills/stream-clips/SKILL.md`](skills/stream-clips/SKILL.md) |
 | **`gdrive-to-gphotos-bulk`** | Bulk-uploads thousands of photos/videos from Google Drive folders & subfolders into Google Photos via browser automation (`browse` / Playwright) using lazy-load pagination fixes, freeze-safe chunked `Shift+Click` selection, reverse-sort bracketed batching, automatic retry handling, and exact filename-boundary verification. | [`skills/gdrive-to-gphotos-bulk/SKILL.md`](skills/gdrive-to-gphotos-bulk/SKILL.md) |
+| **`lecture-video-to-latex`** | 7-phase gated pipeline converting recorded online class videos (iPad GoodNotes/Noteful/Apple Notes/Freeform screen shares or slides) into crisp board-screenshot PDFs + offline `faster-whisper` voice transcripts → chunked exact LaTeX notes with TikZ diagrams → multi-pass compiled PDFs (`Tectonic`/`pdflatex`) → double-checked adversarial board + audio verification. | [`skills/lecture-video-to-latex/SKILL.md`](skills/lecture-video-to-latex/SKILL.md) |
 
 ---
 
@@ -38,9 +39,14 @@ my-skills/
     │   ├── GEMINI.md
     │   ├── watchlist.txt
     │   └── scripts/           # streamclips.py, setup_env.py, sc/
-    └── gdrive-to-gphotos-bulk/
+    ├── gdrive-to-gphotos-bulk/
+    │   ├── SKILL.md
+    │   └── references/        # picker-snippets.md
+    └── lecture-video-to-latex/
         ├── SKILL.md
-        └── references/        # picker-snippets.md
+        ├── references/        # chunk_transcriber_prompt, verification_audit_prompt
+        ├── resources/         # preamble_template.tex
+        └── scripts/           # extract_class_pdf, drop_pdf_pages, export_board_pages, transcribe_audio, audit_typed_pdf
 ```
 
 ---
@@ -77,6 +83,7 @@ Copy any folder from `skills/<skill-name>/` into your agent's skills directory:
 - **`faceless-youtube`**: Python `3.10+`, Node.js `20+`/`22+`, FFmpeg, Chrome/Edge (`scripts/setup.sh` or `setup.bat` installs `kokoro-onnx` and `faster-whisper`).
 - **`stream-clips`**: Python `3.9+`, FFmpeg, Deno or Node.js (`python scripts/streamclips.py setup` installs local Whisper, OpenCV, Pillow, and `yt-dlp`).
 - **`gdrive-to-gphotos-bulk`**: Browser automation MCP (`browse` / Playwright) connected to a signed-in Google Photos tab.
+- **`lecture-video-to-latex`**: Python (`opencv-python`, `numpy`, `pymupdf`, `pillow`, `faster-whisper`), FFmpeg/`ffprobe`, and a LaTeX compiler (`tectonic`, `pdflatex`, `xelatex`, or `lualatex`).
 
 ---
 

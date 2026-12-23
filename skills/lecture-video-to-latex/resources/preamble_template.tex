@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,mathtools,physics,bm}
+\usepackage[margin=1.9cm,headheight=15pt,headsep=14pt]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns,decorations.pathmorphing}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% ==============================================================================
+% Color Palette (Publication Grade: Deep Navy, Amber [Check], Muted Red [unclear])
+% ==============================================================================
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{3B5B84}
+\definecolor{softbg}{HTML}{F4F7FA}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{checkamber}{HTML}{B45309}
+\colorlet{ambernote}{checkamber}
+\definecolor{unclearred}{HTML}{A61C1C}
+\definecolor{audioteal}{HTML}{0F766E}
+
+% ==============================================================================
+% Hyperref Setup
+% ==============================================================================
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=slate,
+  citecolor=navy,
+  pdftitle={__DOC_TITLE__},
+  pdfauthor={Transcribed from __SRC_PDF_PLAIN__}
+}
+
+% ==============================================================================
+% Headings & Typography
+% ==============================================================================
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {\thesection.}{0.55em}{}
+  [\vspace{2pt}{\color{navy}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{slate}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{14pt}{5pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\probsep}{\par\vspace{8pt}{\color{rulegray}\hrule height 0.5pt}\vspace{8pt}}
+
+% ==============================================================================
+% Running Header & Footer
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textbf{__SHORT_TITLE__} --- Complete Typed Notes}
+\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\color{gray!75!black}Transcribed from \texttt{__SRC_PDF_ESC__} (p.1--__NUM_PAGES__)}
+\fancyfoot[R]{\footnotesize\color{slate}\textbf{Page \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{rulegray}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+\renewcommand{\footrule}{{\color{rulegray}\hrule width\headwidth height\footrulewidth \vskip-\footrulewidth}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[L]{\footnotesize\color{gray!75!black}Transcribed from \texttt{__SRC_PDF_ESC__} (p.1--__NUM_PAGES__)}
+  \fancyfoot[R]{\footnotesize\color{slate}\textbf{Page \thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \renewcommand{\footrule}{{\color{rulegray}\hrule width\headwidth height\footrulewidth \vskip-\footrulewidth}}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ==============================================================================
+% Title Banner
+% ==============================================================================
+\begin{tcolorbox}[
+  enhanced,
+  colback=softbg,
+  colframe=navy,
+  boxrule=1.2pt,
+  arc=3pt,
+  top=12pt, bottom=12pt, left=14pt, right=14pt,
+  borderline north={3pt}{0pt}{navy}
+]
+  \begin{center}
+    {\LARGE\bfseries\color{navy} __DOC_TITLE__}\\[6pt]
+    {\normalsize\color{slate} Transcribed from \texttt{__SRC_PDF_ESC__} (__NUM_PAGES__ pages $|$ video \texttt{__TIME_SPAN__})}\\[8pt]
+    \rule{0.75\linewidth}{0.5pt}\\[6pt]
+    {\footnotesize\color{gray!75!black}
+      \textbf{Editorial Key:}\quad
+      \textcolor{checkamber}{[Check: \ldots]} = algebraic, unit, or handwriting verification note\quad$|$\quad
+      \textcolor{unclearred}{[unclear: \ldots]} / \textcolor{unclearred}{[clipped: \ldots]} = occluded, cropped, or ambiguous ink on source slide\quad$|$\quad
+      \textcolor{audioteal}{[Audio @ HH:MM:SS: \ldots]} = spoken clarification or exam tip from class audio
+    }
+  \end{center}
+\end{tcolorbox}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% Main Chronological Sections (insert merged chunk bodies here)
+% ==============================================================================
+% \section{Topic Name}
+% \subsection{Problem Title [p.X--Y | HH:MM:SS--HH:MM:SS]}
+% ...
+
+% ==============================================================================
+% Key Formulas & Shortcuts
+% ==============================================================================
+\newpage
+\section{Key Formulas \& Shortcuts}
+\begin{itemize}[leftmargin=1.4em]
+  % Bulleted cheat sheet grouped by topic, citing [p.X]
+  \item ...
+\end{itemize}
+
+% ==============================================================================
+% Appendix: Briefly Referenced / Interleaved Pages
+% ==============================================================================
+\newpage
+\section*{Appendix: Briefly Referenced Pages}
+\addcontentsline{toc}{section}{Appendix: Briefly Referenced Pages}
+\markboth{Appendix: Briefly Referenced Pages}{}
+% \subsection*{Title [p.X | HH:MM:SS]}
+% ...
+
+% ==============================================================================
+% Page Coverage Audit (every source page 1..N)
+% ==============================================================================
+\newpage
+\section*{Page Coverage Audit}
+\addcontentsline{toc}{section}{Page Coverage Audit}
+\markboth{Page Coverage Audit}{}
+
+\noindent\emph{Complete audit of every PDF page \textbf{1 through __NUM_PAGES__} of \texttt{__SRC_PDF_ESC__}.}
+
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{longtable}{@{}r c c >{\raggedright\arraybackslash}p{3.5cm} c >{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\textbf{PDF} & \textbf{Footer} & \textbf{Timestamp} & \textbf{Mapped Section} & \textbf{Status} & \textbf{Content / Notes} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\emph{(Page Coverage Audit, continued)}}\\[2pt]
+\toprule
+\textbf{PDF} & \textbf{Footer} & \textbf{Timestamp} & \textbf{Mapped Section} & \textbf{Status} & \textbf{Content / Notes} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{\emph{(Continued on next page)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+% 1 & 1/N & \texttt{00:00:00} & Sec.~1.1 (...) & Main & ... \\
+\end{longtable}
+}
+
+\end{document}
