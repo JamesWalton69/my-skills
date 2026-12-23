@@ -207,5 +207,14 @@ When finished with the whole batch, run `python tools/verify_historium.py state`
 
 ---
 
-## 5. If Rendering in a Cloud Sandbox Without GPU
-If your environment cannot run Remotion headless Chromium WebGL fast enough to render full 1080p MP4s, still execute Steps 1–4 (verify live state, research/fact-check, script, Cloud TTS + `words.json`, build `src/videos/<nn>_<slug>/`, run `gates.ts`), generate preview stills if possible, and hand back the episode source files + exact local `render` & `brand_ops.py queue` commands so the user can render locally in seconds. **Never claim a video was rendered or uploaded unless you actually verified the MP4 and `postcheck` JSON.**
+## 5. Strict Autonomous A-to-Z Execution (No Local Handoffs)
+
+**You MUST complete EVERY step yourself on this machine/sandbox — from research, script, Cloud TTS, 3D scene build, `gates.ts`, full `1080×1920` MP4 render, visual inspection, Backblaze B2 upload, `details.csv` + Activepieces table updates, to `postcheck` verification.**
+
+- **FORBIDDEN:** Do NOT bundle episode source code into a `.zip` and tell the user to "extract this locally and render." Do NOT tell the user to copy files into a local kit or run `render`/`queue` commands themselves.
+- **Uploaded `.env` auto-discovery:** `tools/brand_ops.py` automatically searches `Historium/.env`, `Historium.env`, `./.env`, `/mnt/data/.env`, `/mnt/data/Historium.env`, and process env vars. If the user provided a `.env` or `Historium.env` file anywhere in the workspace/upload dir, copy it to `Historium/.env` (without printing its contents!) before running commands.
+- **Headless / CPU-only Linux rendering:** `remotion.config.ts` automatically selects `swangle` (software WebGL) on Linux and `angle` (GPU) on macOS/Windows.
+  - Run `npx remotion render` with `--concurrency=1 --timeout=300000`.
+  - If `swangle` hits a WebGL driver error, retry with `REMOTION_GL=swiftshader` or `REMOTION_GL=egl`.
+  - If `REMOTION_LOOK=full` OOMs or times out on a constrained CPU sandbox, retry with `REMOTION_LOOK=lite` — still render the full `1080×1920` MP4, inspect it, and report which tier was used.
+  - If a hard platform blocker (e.g. outbound network blocked by firewall, zero Chromium binary allowed, missing API key) truly prevents a step after retrying, state the exact error log and stop — never claim a video was rendered or uploaded unless you actually verified the MP4 and `postcheck` JSON.

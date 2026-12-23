@@ -25,10 +25,10 @@ AP_TABLE_ID = os.environ.get("AP_TABLE_ID", "YOUR_AP_TABLE_ID")
 
 
 def _load_env_optional():
-    env_path = os.path.join(brand_ops.ROOT, BRAND, ".env")
-    if not os.path.exists(env_path):
+    try:
+        return brand_ops.parse_brand_env(BRAND)
+    except FileNotFoundError:
         return None
-    return brand_ops.parse_brand_env(BRAND)
 
 
 def _fetch_ap_rows(cfg):

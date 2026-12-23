@@ -22,6 +22,6 @@ Claude has no taste of its own — its taste is the reference you give it.
 - Claude must watch the WHOLE video (contact sheets of every ~0.5 s) before saying "done" — a few stills hide problems (props sinking into the floor, camera inside faces).
 
 ## Time savers
-- Render on your own computer: a double-click render script (render.command / .bat) is ~30 s for a preview vs ~1.5 h for 15 s on a cloud machine.
+- Use `render.command` / `.bat` when running on desktop, or headless `npx remotion render` with automatic `swangle` software WebGL on Linux/CPU environments. Always complete rendering yourself before moving to upload/verification.
 - Never delete a version: v1, v2, v3… each archived; one day the new version is worse and you go back in one click.
 - Put every improvement INTO the shared engine (characters, sets, camera, checkers) — not into one video's copy — so the next video starts better.

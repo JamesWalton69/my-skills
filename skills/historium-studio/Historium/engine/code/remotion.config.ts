@@ -1,13 +1,20 @@
 import {Config} from '@remotion/cli/config';
 import path from 'path';
 import webpack from 'webpack';
-// Mac: use the GPU (Metal). Other systems keep Remotion's default.
-if (process.platform === 'darwin') Config.setChromiumOpenGlRenderer('angle');
-// Windows: use the GPU too (ANGLE / Direct3D). Without it Chrome falls back to software WebGL, which is so slow that frames time out.
-if (process.platform === 'win32') Config.setChromiumOpenGlRenderer('angle');
-// A frame of the 3D street (shadow map, textures, post effects) can take long on a slower GPU: allow 5 min instead of 30 s.
+type GlRenderer = 'swangle' | 'angle' | 'egl' | 'swiftshader' | 'vulkan' | 'angle-egl';
+const glOverride = process.env.REMOTION_GL as GlRenderer | undefined;
+if (glOverride) {
+  Config.setChromiumOpenGlRenderer(glOverride);
+} else if (process.platform === 'darwin' || process.platform === 'win32') {
+  // GPU acceleration (Metal on macOS, Direct3D on Windows).
+  Config.setChromiumOpenGlRenderer('angle');
+} else {
+  // Headless Linux / cloud sandbox without GPU: software WebGL via SwiftShader-on-ANGLE.
+  Config.setChromiumOpenGlRenderer('swangle');
+}
+// Allow generous timeout for complex 3D street frames (shadow map, textures, post effects), especially on CPU/software WebGL.
 Config.setDelayRenderTimeoutInMilliseconds(300000);
-// @story = src/videos/<VIDEO> (render.command sets VIDEO).
+// @story = src/videos/<VIDEO>.
 // LIGHT: REMOTION_LOOK=lite (default) | full. "full" swaps engine/chars for engine/chars_full (face light + brush line weight).
 Config.overrideWebpackConfig((c) => {
   const v = process.env.VIDEO || '01_example';

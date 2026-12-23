@@ -25,6 +25,14 @@ Read [`START_HERE.md`](START_HERE.md) for the full step-by-step operating manual
 | `Historium/engine/references/` | 8 technical guides (`01_WORKFLOW.md`..`08_PREMIUM_LIGHT.md`) |
 | `Historium/engine/code/` | Full Remotion + R3F + Three.js studio (`src/engine/`, `_template`, `01_example`, plus `02_brannock`–`14_canary_box` reference episode sources) |
 
+## Execution Contract (Strict A-to-Z — No Local Handoffs)
+
+**You MUST execute EVERY step yourself on the current machine/sandbox:** research → fact-check → script → Cloud TTS + word alignment → build 3D scene → `timeline.py` → `gates.ts` → **full `1080×1920` MP4 render** → visual inspection → Backblaze B2 upload → update `details.csv` + Activepieces queue table → `postcheck` verification.
+
+- **Never** return a source-only `.zip`, partial batch, or "extract and run locally" instructions.
+- **Auto-discovered credentials:** `tools/brand_ops.py` automatically locates `Historium/.env`, `Historium.env`, `./.env`, `/mnt/data/.env`, `/mnt/data/Historium.env`, or process env vars (`BUFFER_API_KEY`, `ACTIVEPIECES_API_KEY`, `B2_*`, `ELEVENLABS_API_KEY*`, `DEEPGRAM_API_KEY`, `DISCORD_WEBHOOK_URL`). If the user uploaded a loose `.env` / `Historium.env` file, copy it to `Historium/.env` silently (never print values).
+- **No-GPU / Linux cloud sandboxes:** `remotion.config.ts` auto-selects `swangle` (software WebGL) on Linux; retry with `REMOTION_GL=swiftshader` or `REMOTION_LOOK=lite` if needed rather than aborting or delegating rendering back to the user.
+
 ## Quick Workflow ("Make N Videos")
 
 1. **Setup (once):** Install Node.js LTS, run `cd Historium/engine/code && npm install`, ensure Python 3.10+ and `ffmpeg`/`ffprobe` are installed, copy `Historium/.env.example` → `Historium/.env`, copy `Historium/details.csv.example` → `Historium/details.csv`, and set `AP_PROJECT_ID` / `AP_TABLE_ID` env vars if syncing with Activepieces.

@@ -29,12 +29,37 @@ ACTIVEPIECES_TABLES = {
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
 
 
+def find_brand_env_path(brand: str):
+    """Auto-discover <brand>/.env across standard repo, CWD, and cloud-upload paths."""
+    override = os.environ.get(f"{brand.upper()}_ENV_FILE") or os.environ.get("BRAND_ENV_FILE")
+    candidates = []
+    if override:
+        candidates.append(override)
+    cwd = os.getcwd()
+    candidates.extend([
+        os.path.join(ROOT, brand, ".env"),
+        os.path.join(ROOT, f"{brand}.env"),
+        os.path.join(ROOT, ".env"),
+        os.path.join(cwd, brand, ".env"),
+        os.path.join(cwd, f"{brand}.env"),
+        os.path.join(cwd, ".env"),
+        f"/mnt/data/{brand}.env",
+        f"/mnt/data/{brand}/.env",
+        "/mnt/data/.env",
+    ])
+    for cand in candidates:
+        if cand and os.path.isfile(cand):
+            return cand
+    return None
+
+
 def parse_brand_env(brand: str) -> dict:
-    path = os.path.join(ROOT, brand, ".env")
-    if not os.path.exists(path):
-        raise FileNotFoundError(f"Missing .env at {path}")
-    lines = open(path, encoding="utf-8").read().splitlines()
+    path = find_brand_env_path(brand)
     cfg = {}
+    if path:
+        lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+    else:
+        lines = []
     section = ""
     for raw in lines:
         line = raw.strip()
@@ -98,6 +123,31 @@ def parse_brand_env(brand: str) -> dict:
             cfg["activepieces_key"] = line
         elif "buffer" in section:
             cfg["buffer_token"] = line
+    # Also allow standard process env vars as fallback (if user passed keys via env)
+    env_fallbacks = {
+        "activepieces_key": ("ACTIVEPIECES_API_KEY",),
+        "buffer_token": ("BUFFER_API_KEY", "BUFFER_TOKEN"),
+        "b2_bucket": ("B2_BUCKET",),
+        "b2_endpoint": ("B2_ENDPOINT",),
+        "b2_key_id": ("B2_KEY_ID",),
+        "b2_app_key": ("B2_APPLICATION_KEY", "B2_APP_KEY"),
+        "elevenlabs_key_1": ("ELEVENLABS_API_KEY", "ELEVENLABS_API_KEY_1"),
+        "elevenlabs_key_2": ("ELEVENLABS_API_KEY_2",),
+        "deepgram_key": ("DEEPGRAM_API_KEY",),
+        "assemblyai_key": ("ASSEMBLYAI_API_KEY",),
+        "discord_webhook": ("DISCORD_WEBHOOK_URL",),
+    }
+    for key, env_names in env_fallbacks.items():
+        if not cfg.get(key):
+            for en in env_names:
+                val = os.environ.get(en)
+                if val:
+                    cfg[key] = val.strip()
+                    break
+    if not path and not cfg:
+        raise FileNotFoundError(
+            f"Missing .env for {brand} (checked {ROOT}/{brand}/.env, {brand}.env, .env, /mnt/data/.env, and env vars)"
+        )
     return cfg
 
 

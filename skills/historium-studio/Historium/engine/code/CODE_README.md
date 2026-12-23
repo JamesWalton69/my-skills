@@ -7,7 +7,7 @@ Tested: installs, type-checks, passes the checkers and renders the example video
    Any OS: `npm install` → `npm run gates` → `npm run still` (one frame, Lite) / `npm run still:full` → `npm run preview` / `npm run preview:full`.
    Windows: set the light with `set REMOTION_LOOK=full` before the npx command.
 3. Edit live: `npm run studio`.
-Rendering happens on your own computer (fast). Don't render on a cloud machine.
+Rendering works on macOS/Windows (GPU via `angle`) AND headless Linux/CPU sandboxes (automatic software WebGL via `swangle`). Override with `REMOTION_GL=swiftshader|swangle|angle|egl` if needed. Always finish rendering the MP4 inside the current environment rather than handing source files back to the user.
 
 ## Make your own video
 Copy `src/videos/01_example` to `src/videos/02_my_story`, then edit:
