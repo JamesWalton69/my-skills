@@ -115,7 +115,9 @@ def make(index, pick, ctx, cfg, memory):
     if title:
         try:
             png, _, th = titlecard.render(title, cfg, clips_dir / f"{name}.title.png")
-            y = int(seam - th / 2) if seam else int(cfg["height"] * cfg["title_top"])
+            # Keep title bar mostly inside the gameplay area below the facecam seam so it never covers chins/faces
+            y = int(seam - th * 0.18) if seam else int(cfg["height"] * cfg["title_top"])
+            y = min(y, int(cfg["height"] * 0.68) - th)
             inputs += ["-i", str(png)]
             chain += f";[subbed][1:v]overlay=(W-w)/2:{max(0, y)}[titled]"
             out_label = "titled"

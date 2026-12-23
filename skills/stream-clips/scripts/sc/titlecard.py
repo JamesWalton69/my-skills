@@ -14,7 +14,8 @@ from .common import font_file
 def _is_emoji(ch):
     cp = ord(ch)
     return (0x1F000 <= cp <= 0x1FAFF or 0x2600 <= cp <= 0x27BF or 0x2B00 <= cp <= 0x2BFF
-            or cp in (0x200D, 0xFE0F, 0x20E3))
+            or 0x2300 <= cp <= 0x23FF or 0x25A0 <= cp <= 0x25FF
+            or cp in (0x200D, 0xFE0E, 0xFE0F, 0x20E3, 0x24C2, 0x3030, 0x303D, 0x3297, 0x3299))
 
 
 def _hex(c, alpha=255):
@@ -75,9 +76,9 @@ def _tokens(text):
                 if buf:
                     pieces.append(("t", buf))
                     buf = ""
-                if ch not in ("‍", "️"):
+                if ch not in ("\u200d", "\ufe0e", "\ufe0f", "\u20e3"):
                     pieces.append(("e", ch))
-            elif unicodedata.category(ch) != "Cf":
+            elif unicodedata.category(ch) not in ("Cf", "Mn", "Cs", "Co"):
                 buf += ch
         if buf:
             pieces.append(("t", buf))
@@ -104,8 +105,8 @@ def render(text, cfg, path):
 
     words = _tokens(text)
     space = font.getlength(" ")
-    pad_x, pad_y, line_h = int(size * 0.6), int(size * 0.38), int(size * 1.28)
-    limit = cfg["width"] - 2 * int(cfg["width"] * 0.11) - 2 * pad_x
+    pad_x, pad_y, line_h = int(size * 0.55), int(size * 0.34), int(size * 1.24)
+    limit = cfg["width"] - 2 * int(cfg["width"] * 0.065) - 2 * pad_x
     lines, cur, cur_w = [], [], 0.0
     for word in words:
         w = sum(piece_width(k, v) for k, v in word)
@@ -122,6 +123,17 @@ def render(text, cfg, path):
         lines.append((cur, cur_w))
     if not lines:
         raise ValueError("empty title")
+    # Rebalance last line to avoid single short-token orphans
+    if len(lines) >= 2 and len(lines[-1][0]) == 1 and len(lines[-2][0]) >= 3:
+        prev_words = lines[-2][0]
+        moved = prev_words[-1]
+        new_prev = prev_words[:-1]
+        new_last = [moved] + lines[-1][0]
+        def _lw(ws):
+            return sum(sum(piece_width(k, v) for k, v in wd) for wd in ws) + space * max(0, len(ws) - 1)
+        if _lw(new_last) <= limit * 1.04:
+            lines[-2] = (new_prev, _lw(new_prev))
+            lines[-1] = (new_last, _lw(new_last))
 
     box_w = int(max(w for _, w in lines) + 2 * pad_x)
     box_h = int(len(lines) * line_h + 2 * pad_y)

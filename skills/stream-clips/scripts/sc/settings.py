@@ -37,7 +37,7 @@ DEFAULTS = {
 
     # title bar
     "title_font_file": None,         # None = a bold system font
-    "title_size": 56,
+    "title_size": 44,
     "title_bg": "FFFFFF",
     "title_fg": "111111",
     "title_top": 0.07,               # used when there is no facecam seam to sit on
