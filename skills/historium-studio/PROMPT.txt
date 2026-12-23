@@ -1,0 +1,21 @@
+I uploaded `Historium-Studio-Kit.zip` — this is the complete, self-contained studio kit for **Historium HQ** (`3dfaceless` / Remotion + Three.js + React Three Fiber).
+
+Your task: **Make [N] new Historium video(s)** end-to-end and add them to the queue.
+
+Follow `START_HERE.md` strictly:
+1. Unzip `Historium-Studio-Kit.zip` and read `START_HERE.md`, `Historium/AGENTS.md`, `Historium/engine/references/02_STORY_FORMULA.md`, `03_CAMERA_GRAMMAR.md`, `06_CHECKS.md`, and `08_PREMIUM_LIGHT.md`.
+2. **Always check live state FIRST** before picking topics or serial numbers:
+   - Run `python tools/verify_historium.py state`
+   - Run `python tools/brand_ops.py check --brand Historium`
+   - Run `python tools/brand_ops.py next-serial --brand Historium`
+   - Confirm exact next serial (`safe_next_sl_no` / `clips###.mp4`), next episode folder (`<nn>_<slug>`), and check every existing title in `details.csv` and Activepieces `Historium Shorts Queue` (`YOUR_AP_TABLE_ID`) so you never repeat a topic or collide on a serial.
+3. For each of the [N] new video(s):
+   - Fact-check an original historical/invention story (rotate across the 5 v2 narrative structures — do NOT repeat `[mock] -> [spread]` back-to-back). Lead every title with the paradox/anomaly/stakes in Title Case.
+   - Generate Cloud API narration (`-14 LUFS`), bed, and word timestamps via `python tools/brand_ops.py tts-align --brand Historium ... --tts cloud` (ElevenLabs primary with Deepgram Aura-2 failover — NEVER local `edge-tts` or Kokoro).
+   - Build `Historium/engine/code/src/videos/<nn>_<slug>/` (reusing `engine/` kits and chars), run `timeline.py`, and pass `gates.ts` before rendering.
+   - Render with `VIDEO=<nn>_<slug>` and `REMOTION_LOOK=full`, visually inspect stills/contact sheet (~0.5s intervals) for framing, clipping, captions, and strong Frame 0 hook, and run `python tools/verify_historium.py mp4 --file <path>` (`1080x1920`, `<= 95 MB`, `~45-65s`, `~-14 LUFS`).
+4. **Upload, write the next table rows, and verify:**
+   - Default for queueing into the daily 7:00 PM IST workflow (`YOUR_AP_FLOW_ID`): run `python tools/brand_ops.py queue --brand Historium --file <mp4> --title "<title>" --caption "<caption>" --style 3dfaceless --sl-no <NNN>` (uploads to Backblaze B2 `YOUR_B2_BUCKET/Historium/`, updates `Historium/details.csv`, upserts Activepieces `Historium Shorts Queue`, and alerts Discord).
+   - Only use `publish --mode shareNow` or `--mode schedule` if I explicitly ask to post immediately or schedule specific dates.
+   - After EVERY video, run `python tools/verify_historium.py postcheck --sl-no <NNN>` to verify it exists locally, in `details.csv`, in Activepieces (with `media_url`), and in Buffer if published/scheduled.
+5. Finish with `python tools/verify_historium.py state` and give me a summary table of every video (`sl_no`, episode folder, title, structure, duration/size/LUFS, upload & table verification status). Never print any `.env` secrets.
