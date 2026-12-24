@@ -1,0 +1,117 @@
+{
+  "title": "The Ship That Capsized at the Dock",
+  "music": "mystery",
+  "cast": {
+    "passenger": { "color": "#577f98", "outfit": "dress", "hair": "bun", "hairColor": "#5c3620" },
+    "crew": { "color": "#e9e6dc", "outfit": "uniform", "hat": "captain", "hatColor": "#27384e" },
+    "worker": { "color": "#ab713e", "outfit": "overalls", "hat": "cap", "hatColor": "#4e3b28" },
+    "nurse": { "color": "#f3f0e8", "outfit": "uniform", "hat": "nurse", "hair": "bun", "hairColor": "#513021" },
+    "official": { "color": "#484c55", "outfit": "suit", "hat": "bowler", "hatColor": "#20242b", "mustache": true }
+  },
+  "shots": [
+    {
+      "say": "This ship did not sink in a storm. It rolled over while still tied to the dock.",
+      "bg": "shipdeck", "time": "dawn", "framing": "wide", "camera": "crashZoom", "focus": "prop:0",
+      "props": [{ "type": "ship", "x": 0.55, "z": 0.25, "scale": 1.25, "rotate": 25 }, { "type": "rope", "x": 0.2, "z": 0.5 }],
+      "fx": ["ripples"], "sfx": ["creak"], "transition": "cut"
+    },
+    {
+      "say": "On July twenty-fourth, nineteen fifteen, the Eastland waited in the Chicago River.",
+      "bg": "shipdeck", "time": "dawn", "framing": "full", "camera": "pushIn", "focus": "crew",
+      "actors": [{ "id": "crew", "x": 0.5, "z": 0.5, "pose": "stand", "expression": "neutral" }],
+      "insert": { "type": "timeline", "title": "JULY 24, 1915", "lines": ["Chicago River", "A company picnic excursion"] }
+    },
+    {
+      "say": "Thousands of Western Electric employees and their families boarded for a day on Lake Michigan.",
+      "bg": "shipdeck", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "passenger", "x": 0.3, "z": 0.55, "pose": "wave", "expression": "happy" }, { "id": "worker", "x": 0.5, "z": 0.5, "pose": "hold", "expression": "happy", "holding": "bag" }, { "id": "crew", "x": 0.75, "z": 0.4, "pose": "point", "expression": "neutral" }],
+      "fx": ["confetti"]
+    },
+    {
+      "say": "About twenty-five hundred passengers were aboard. Many went below to escape the cool, damp morning.",
+      "bg": "shipdeck", "time": "dawn", "framing": "full", "camera": "drift",
+      "actors": [{ "id": "passenger", "x": 0.38, "z": 0.55, "pose": "walk", "expression": "neutral", "moveTo": 0.62 }],
+      "props": [{ "type": "door", "x": 0.69, "z": 0.3 }], "sfx": ["footsteps"], "transition": "cut"
+    },
+    {
+      "say": "But the Eastland had a dangerous weakness: it was top-heavy.",
+      "bg": "sea", "time": "day", "framing": "wide", "camera": "pushIn", "focus": "prop:0",
+      "props": [{ "type": "ship", "x": 0.5, "z": 0.2, "scale": 1.1 }],
+      "insert": { "type": "bigtext", "title": "UNSTABLE", "lines": ["a history of listing"], "color": "#ff8a70" }
+    },
+    {
+      "say": "Its design and later modifications reduced stability. The ship had nearly capsized before.",
+      "bg": "shipdeck", "time": "day", "framing": "wide", "camera": "pushIn" ,
+      "actors": [{ "id": "crew", "x": 0.4, "z": 0.5, "pose": "armsUp", "expression": "worried" }],
+      "props": [{ "type": "crate", "x": 0.67, "z": 0.55, "rotate": 18 }],
+      "fx": ["shake"], "transition": "cut"
+    },
+    {
+      "say": "Added weight high on the vessel, including lifeboats, made the problem worse.",
+      "bg": "shipdeck", "time": "day", "framing": "wide", "camera": "pushIn",
+      "props": [{ "type": "boat", "x": 0.5, "z": 0.15, "y": 120, "scale": 0.65 }, { "type": "boat", "x": 0.72, "z": 0.15, "y": 110, "scale": 0.65 }],
+      "insert": { "type": "versus", "title": "THE BALANCE", "lines": ["WEIGHT ABOVE", "STABILITY BELOW"], "color": "#ff8a70" }, "transition": "cut"
+    },
+    {
+      "say": "As passengers gathered on the upper decks, the ship began leaning away from the wharf.",
+      "bg": "shipdeck", "time": "day", "framing": "full", "camera": "pushIn",
+      "actors": [{ "id": "passenger", "x": 0.35, "z": 0.55, "pose": "stand", "expression": "surprised" }, { "id": "worker", "x": 0.58, "z": 0.5, "pose": "stand", "expression": "worried" }],
+      "fx": ["shake"], "sfx": ["creak"], "transition": "cut"
+    },
+    {
+      "say": "The crew admitted water into ballast tanks, trying to bring it upright.",
+      "bg": "factory", "time": "day", "framing": "medium", "camera": "crashZoom", "focus": "crew",
+      "actors": [{ "id": "crew", "x": 0.5, "z": 0.5, "pose": "push", "expression": "scared" }],
+      "props": [{ "type": "lever", "x": 0.68, "z": 0.5 }, { "type": "pipe", "x": 0.28, "z": 0.2, "scale": 1.2 }],
+      "sfx": ["water"], "transition": "cut"
+    },
+    {
+      "say": "It did not work. At seven twenty-eight, the Eastland rolled onto its side.",
+      "bg": "sea", "time": "day", "framing": "wide", "camera": "crashZoom", "focus": "prop:0",
+      "props": [{ "type": "ship", "x": 0.5, "z": 0.25, "scale": 1.3, "rotate": 70 }],
+      "fx": ["ripples"], "sfx": ["crash"], "transition": "flash"
+    },
+    {
+      "say": "The river was only about twenty feet deep. The dock was just feet away.",
+      "bg": "sea", "time": "day", "framing": "wide", "camera": "static", "focus": "prop:0",
+      "props": [{ "type": "ship", "x": 0.58, "z": 0.25, "scale": 1.2, "rotate": 80 }],
+      "insert": { "type": "bigtext", "title": "20 FEET", "lines": ["from the wharf", "in shallow water"], "color": "#f2c230" }
+    },
+    {
+      "say": "For passengers below deck, the sideways ship became a trap of water and falling furniture.",
+      "bg": "livingroom", "time": "day", "framing": "wide", "camera": "pushIn",
+      "actors": [{ "id": "passenger", "x": 0.35, "z": 0.6, "pose": "reach", "expression": "scared" }],
+      "props": [{ "type": "table", "x": 0.64, "z": 0.55, "rotate": 55 }, { "type": "chair", "x": 0.78, "z": 0.4, "rotate": -35 }],
+      "fx": ["shake", "ripples"], "transition": "cut"
+    },
+    {
+      "say": "Nearby crews, passersby, and rescue workers rushed to help people escape.",
+      "bg": "sea", "time": "day", "framing": "wide", "camera": "pushIn", "focus": "nurse",
+      "actors": [{ "id": "nurse", "x": 0.32, "z": 0.55, "pose": "point", "expression": "determined" }, { "id": "worker", "x": 0.52, "z": 0.5, "pose": "reach", "expression": "determined" }],
+      "props": [{ "type": "boat", "x": 0.75, "z": 0.2, "scale": 0.7 }], "transition": "cut"
+    },
+    {
+      "say": "Despite the rescue, eight hundred forty-four passengers and crew members died.",
+      "bg": "void", "framing": "wide", "camera": "pushIn",
+      "insert": { "type": "counter", "title": "LIVES LOST", "value": 844, "lines": ["844 passengers and crew", "July 24, 1915"], "color": "#ff8a70" }
+    },
+    {
+      "say": "An inquiry pointed to instability, overloading, ballast handling, and faulty construction.",
+      "bg": "courtroom", "time": "day", "framing": "medium", "camera": "pushIn", "focus": "official",
+      "actors": [{ "id": "official", "x": 0.5, "z": 0.5, "pose": "holdUp", "expression": "determined", "holding": "paper", "holdingLabel": "INQUIRY" }],
+      "transition": "cut"
+    },
+    {
+      "say": "Yet the criminal cases produced no convictions, leaving families without the accountability they sought.",
+      "bg": "courtroom", "time": "day", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "official", "x": 0.65, "z": 0.5, "pose": "crossed", "expression": "neutral" }, { "id": "passenger", "x": 0.32, "z": 0.55, "pose": "stand", "expression": "sad" }],
+      "sfx": ["stamp"], "transition": "cut"
+    },
+    {
+      "say": "The Eastland was later raised and renamed Wilmette. But its name remains a warning about stability.",
+      "bg": "sea", "time": "sunset", "framing": "wide", "camera": "pullOut", "focus": "prop:0",
+      "props": [{ "type": "ship", "x": 0.5, "z": 0.2, "scale": 1.05 }],
+      "insert": { "type": "bigtext", "title": "STABILITY FIRST", "lines": ["safety additions cannot fix a flawed balance"], "color": "#f2c230" }, "transition": "cut"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "title": "The Galveston Hurricane of 1900",
+  "music": "tense",
+  "cast": {
+    "resident": { "color": "#46708a", "outfit": "vest", "hat": "bowler", "hatColor": "#283742", "mustache": true },
+    "forecaster": { "color": "#e9e5d9", "outfit": "shirt", "tie": "#6a3030", "glasses": "round", "hair": "parted" },
+    "worker": { "color": "#a76732", "outfit": "overalls", "hat": "cap", "hatColor": "#493b2c" },
+    "engineer": { "color": "#555b62", "outfit": "suit", "hat": "bowler", "hatColor": "#292c30", "mustache": true }
+  },
+  "shots": [
+    {
+      "say": "In nineteen hundred, a hurricane devastated Galveston, Texas. Then the city lifted itself out of the sand.",
+      "bg": "street", "time": "sunset", "framing": "wide", "camera": "pushIn",
+      "actors": [{ "id": "resident", "x": 0.34, "z": 0.55, "pose": "cower", "expression": "scared" }],
+      "props": [{ "type": "house", "x": 0.73, "z": 0.3, "scale": 1.2 }, { "type": "barrel", "x": 0.54, "z": 0.65 }],
+      "fx": ["rain", "lightning", "debris"], "sfx": ["thunder"], "transition": "cut"
+    },
+    {
+      "say": "Galveston was a booming port, built on a low barrier island.",
+      "bg": "beach", "time": "day", "framing": "wide", "camera": "panRight",
+      "props": [{ "type": "ship", "x": 0.72, "z": 0.15, "scale": 0.75 }, { "type": "building", "x": 0.35, "z": 0.25, "scale": 1.1 }],
+      "insert": { "type": "map", "title": "GALVESTON, 1900", "lines": ["A busy Texas port", "A low-lying island"] }
+    },
+    {
+      "say": "The highest ground stood less than nine feet above sea level.",
+      "bg": "beach", "framing": "wide", "camera": "pushIn", "focus": "resident",
+      "actors": [{ "id": "resident", "x": 0.45, "z": 0.5, "pose": "stand", "expression": "neutral" }],
+      "insert": { "type": "bigtext", "title": "8.7 FEET", "lines": ["the city's highest point"], "color": "#f2c230" }
+    },
+    {
+      "say": "On September eighth, the sea began rising through the streets.",
+      "bg": "street", "time": "sunset", "framing": "full", "camera": "pushIn",
+      "actors": [{ "id": "resident", "x": 0.42, "z": 0.55, "pose": "armsUp", "expression": "shocked" }],
+      "props": [{ "type": "barrel", "x": 0.75, "z": 0.5, "enter": "right" }],
+      "fx": ["rain", "ripples"], "sfx": ["water"], "transition": "cut"
+    },
+    {
+      "say": "But this was not a giant wave arriving from nowhere. It was storm surge.",
+      "bg": "sea", "time": "night", "framing": "wide", "camera": "pushIn",
+      "props": [{ "type": "ship", "x": 0.72, "z": 0.18, "scale": 0.7 }],
+      "fx": ["rain", "ripples"], "transition": "cut"
+    },
+    {
+      "say": "Powerful winds piled Gulf water against the coast, while the storm's low pressure raised it further.",
+      "bg": "void", "framing": "wide", "camera": "static",
+      "insert": { "type": "bigtext", "title": "STORM SURGE", "lines": ["WIND PUSHES WATER", "LOW PRESSURE RAISES IT"], "color": "#6dc9e8" }
+    },
+    {
+      "say": "With nowhere for the water to go, the surge swept across the island.",
+      "bg": "beach", "time": "sunset", "framing": "wide", "camera": "panRight",
+      "props": [{ "type": "house", "x": 0.33, "z": 0.2, "scale": 1 }, { "type": "house", "x": 0.7, "z": 0.25, "scale": 0.9 }],
+      "fx": ["rain", "ripples"], "transition": "cut"
+    },
+    {
+      "say": "Water smashed homes apart, and the wreckage became a moving battering ram.",
+      "bg": "street", "time": "night", "framing": "full", "camera": "crashZoom",
+      "actors": [{ "id": "worker", "x": 0.23, "z": 0.6, "pose": "run", "expression": "scared" }],
+      "props": [{ "type": "house", "x": 0.63, "z": 0.3, "rotate": 12 }, { "type": "crate", "x": 0.75, "z": 0.6, "rotate": 30 }],
+      "fx": ["debris", "shake", "rain"], "sfx": ["crash"], "transition": "cut"
+    },
+    {
+      "say": "Every home was damaged. Thousands were destroyed.",
+      "bg": "street", "time": "dawn", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "resident", "x": 0.35, "z": 0.55, "pose": "stand", "expression": "sad" }],
+      "props": [{ "type": "house", "x": 0.7, "z": 0.25, "rotate": -12 }],
+      "fx": ["dust"], "transition": "dissolve"
+    },
+    {
+      "say": "Most estimates place the death toll near eight thousand, making it America's deadliest natural disaster.",
+      "bg": "void", "framing": "wide", "camera": "pushIn",
+      "insert": { "type": "counter", "title": "LIVES LOST", "value": 8000, "prefix": "≈ ", "lines": ["commonly cited estimate", "the total remains uncertain"], "color": "#ff8a70" }
+    },
+    {
+      "say": "Survivors did not simply rebuild the same vulnerable city.",
+      "bg": "street", "time": "day", "framing": "full", "camera": "pushIn", "focus": "engineer",
+      "actors": [{ "id": "engineer", "x": 0.45, "z": 0.5, "pose": "holdUp", "expression": "determined", "holding": "paper", "holdingLabel": "REBUILD HIGHER" }],
+      "transition": "cut"
+    },
+    {
+      "say": "They constructed a seawall along the Gulf shore.",
+      "bg": "beach", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "worker", "x": 0.35, "z": 0.55, "pose": "hammer", "expression": "determined", "holding": "hammer" }],
+      "props": [{ "type": "fence", "x": 0.67, "z": 0.35, "scale": 1.3 }],
+      "sfx": ["impact"], "transition": "cut"
+    },
+    {
+      "say": "Then came the extraordinary part: raising roughly five hundred city blocks.",
+      "bg": "street", "time": "day", "framing": "wide", "camera": "pushIn",
+      "props": [{ "type": "house", "x": 0.52, "z": 0.2, "scale": 1.3 }, { "type": "gear", "x": 0.23, "z": 0.6 }],
+      "insert": { "type": "bigtext", "title": "RAISE THE CITY", "lines": ["buildings", "streets", "sewers"], "color": "#f2c230" }, "transition": "cut"
+    },
+    {
+      "say": "Buildings were jacked up, while sand was pumped underneath from offshore.",
+      "bg": "street", "time": "day", "framing": "full", "camera": "drift",
+      "actors": [{ "id": "worker", "x": 0.26, "z": 0.6, "pose": "push", "expression": "determined" }],
+      "props": [{ "type": "house", "x": 0.63, "z": 0.2, "scale": 1.15, "y": 50 }, { "type": "pipe", "x": 0.47, "z": 0.55, "scale": 1.1 }]
+    },
+    {
+      "say": "Some structures rose several feet. Remarkably, people kept living inside many of them.",
+      "bg": "livingroom", "time": "day", "framing": "medium", "camera": "pushIn",
+      "actors": [{ "id": "resident", "x": 0.48, "z": 0.55, "pose": "sit", "expression": "surprised" }],
+      "props": [{ "type": "gear", "x": 0.8, "z": 0.55, "rotate": 25 }], "sfx": ["creak"], "transition": "cut"
+    },
+    {
+      "say": "The work took years, but it gave Galveston a new defense against the sea.",
+      "bg": "beach", "time": "sunset", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "engineer", "x": 0.35, "z": 0.55, "pose": "stand", "expression": "happy" }, { "id": "worker", "x": 0.5, "z": 0.52, "pose": "stand", "expression": "smug" }],
+      "props": [{ "type": "fence", "x": 0.72, "z": 0.3, "scale": 1.3 }], "fx": ["godrays"]
+    },
+    {
+      "say": "The city survived by changing its relationship with the coast, not by pretending the storm could never return.",
+      "bg": "beach", "time": "sunset", "framing": "wide", "camera": "pushIn",
+      "insert": { "type": "bigtext", "title": "BUILD FOR THE WATER", "lines": ["the sea does not forget"], "color": "#f2c230" }, "transition": "cut"
+    }
+  ]
+}

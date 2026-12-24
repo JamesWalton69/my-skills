@@ -1,0 +1,122 @@
+{
+  "title": "The Earthquake That Changed California Schools",
+  "music": "tense",
+  "cast": {
+    "student": { "color": "#e0a640", "outfit": "shirt", "hair": "short", "hairColor": "#5a3924", "build": "kid" },
+    "teacher": { "color": "#558276", "outfit": "dress", "hair": "bun", "hairColor": "#4b3123" },
+    "worker": { "color": "#9a6337", "outfit": "overalls", "hat": "hardhat", "hatColor": "#e7b333", "mustache": true },
+    "engineer": { "color": "#466480", "outfit": "suit", "glasses": "square", "hair": "parted", "hairColor": "#3a302b" },
+    "governor": { "color": "#4c4e56", "outfit": "suit", "hat": "bowler", "hatColor": "#282a2f", "mustache": true }
+  },
+  "shots": [
+    {
+      "say": "A California earthquake destroyed dozens of schools. Classes were empty, and that timing saved countless children.",
+      "bg": "classroom", "time": "sunset", "framing": "wide", "camera": "crashZoom",
+      "actors": [{ "id": "teacher", "x": 0.35, "z": 0.5, "pose": "cower", "expression": "scared" }],
+      "props": [{ "type": "desk", "x": 0.63, "z": 0.55, "rotate": 15 }, { "type": "chair", "x": 0.8, "z": 0.5, "rotate": -20 }],
+      "fx": ["shake", "cracks", "debris"], "sfx": ["rumble"], "transition": "cut"
+    },
+    {
+      "say": "It was five fifty-four in the afternoon on March tenth, nineteen thirty-three.",
+      "bg": "classroom", "time": "sunset", "framing": "full", "camera": "pushIn",
+      "props": [{ "type": "clock", "x": 0.5, "z": 0.2, "scale": 1.2 }],
+      "insert": { "type": "timeline", "title": "MARCH 10, 1933", "lines": ["5:54 PM", "Long Beach, California"] }, "sfx": ["clock"]
+    },
+    {
+      "say": "A magnitude six point four earthquake struck offshore near Long Beach.",
+      "bg": "beach", "time": "sunset", "framing": "wide", "camera": "pushIn",
+      "props": [{ "type": "building", "x": 0.7, "z": 0.2, "scale": 1.2 }],
+      "fx": ["shake", "ripples"], "sfx": ["rumble"], "transition": "cut"
+    },
+    {
+      "say": "The rupture ran along the Newport Inglewood Fault beneath the Los Angeles region.",
+      "bg": "void", "framing": "wide", "camera": "pushIn",
+      "insert": { "type": "map", "title": "NEWPORT–INGLEWOOD FAULT", "lines": ["Long Beach", "Compton", "Los Angeles Basin"] }
+    },
+    {
+      "say": "The shaking damaged buildings across Southern California, especially in Long Beach and Compton.",
+      "bg": "street", "time": "sunset", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "worker", "x": 0.28, "z": 0.6, "pose": "run", "expression": "scared" }],
+      "props": [{ "type": "building", "x": 0.65, "z": 0.2, "rotate": 8, "scale": 1.2 }],
+      "fx": ["shake", "debris"], "sfx": ["crash"], "transition": "cut"
+    },
+    {
+      "say": "But the real disaster was hidden inside the walls: unreinforced brick masonry.",
+      "bg": "street", "time": "day", "framing": "medium", "camera": "crashZoom", "focus": "engineer",
+      "actors": [{ "id": "engineer", "x": 0.5, "z": 0.5, "pose": "point", "expression": "determined" }],
+      "props": [{ "type": "fence", "x": 0.72, "z": 0.35 }], "fx": ["cracks"], "transition": "cut"
+    },
+    {
+      "say": "Bricks stacked without enough reinforcement could break apart and fall during violent shaking.",
+      "bg": "void", "framing": "wide", "camera": "static",
+      "insert": { "type": "versus", "title": "THE WEAK WALL", "lines": ["BRICKS", "NO REINFORCEMENT"], "color": "#ff8a70" },
+      "fx": ["cracks", "shake"], "transition": "cut"
+    },
+    {
+      "say": "School buildings were among the hardest hit.",
+      "bg": "classroom", "time": "sunset", "framing": "wide", "camera": "pullOut",
+      "props": [{ "type": "desk", "x": 0.32, "z": 0.6, "rotate": 35 }, { "type": "desk", "x": 0.65, "z": 0.5, "rotate": -25 }],
+      "fx": ["debris", "shake"], "sfx": ["crash"], "transition": "cut"
+    },
+    {
+      "say": "In the Long Beach area, about one hundred twenty schools were damaged and seventy were destroyed.",
+      "bg": "void", "framing": "wide", "camera": "pushIn",
+      "insert": { "type": "counter", "title": "SCHOOLS DESTROYED", "value": 70, "lines": ["about 120 damaged", "in the Long Beach area"], "color": "#ff8a70" }
+    },
+    {
+      "say": "More than two hundred thirty school buildings were destroyed, badly damaged, or judged unsafe.",
+      "bg": "classroom", "time": "day", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "engineer", "x": 0.38, "z": 0.55, "pose": "holdUp", "expression": "worried", "holding": "paper", "holdingLabel": "UNSAFE" }],
+      "insert": { "type": "counter", "title": "UNSAFE SCHOOL BUILDINGS", "value": 230, "prefix": ">", "lines": ["destroyed, damaged, or unsafe"], "color": "#ff8a70" }, "transition": "cut"
+    },
+    {
+      "say": "The earthquake killed around one hundred twenty people. Many were struck by debris while running outside.",
+      "bg": "street", "time": "sunset", "framing": "full", "camera": "pushIn",
+      "actors": [{ "id": "worker", "x": 0.35, "z": 0.6, "pose": "run", "expression": "scared" }],
+      "props": [{ "type": "rock", "x": 0.67, "z": 0.3, "y": 90, "rotate": 30 }],
+      "fx": ["debris", "shake"], "transition": "cut"
+    },
+    {
+      "say": "At the schools, empty classrooms meant an unthinkable tragedy had been avoided.",
+      "bg": "classroom", "time": "sunset", "framing": "full", "camera": "pushIn", "focus": "teacher",
+      "actors": [{ "id": "teacher", "x": 0.4, "z": 0.5, "pose": "stand", "expression": "worried" }, { "id": "student", "x": 0.68, "z": 0.5, "pose": "stand", "expression": "surprised" }],
+      "insert": { "type": "bigtext", "title": "5:54 PM", "lines": ["school was out"], "color": "#f2c230" }, "transition": "dissolve"
+    },
+    {
+      "say": "Some students returned to lessons in tents while officials confronted the unsafe buildings.",
+      "bg": "field", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "student", "x": 0.38, "z": 0.55, "pose": "walk", "expression": "neutral" }, { "id": "teacher", "x": 0.62, "z": 0.5, "pose": "point", "expression": "happy" }],
+      "props": [{ "type": "tent", "x": 0.77, "z": 0.3, "scale": 1.2 }], "transition": "cut"
+    },
+    {
+      "say": "California responded with remarkable speed.",
+      "bg": "office", "time": "day", "framing": "full", "camera": "crashZoom", "focus": "governor",
+      "actors": [{ "id": "governor", "x": 0.5, "z": 0.5, "pose": "hold", "expression": "determined", "holding": "paper", "holdingLabel": "FIELD ACT" }],
+      "sfx": ["stamp"], "transition": "cut"
+    },
+    {
+      "say": "Just thirty days later, the governor signed the Field Act for public school construction.",
+      "bg": "office", "time": "day", "framing": "full", "camera": "pushIn", "focus": "governor",
+      "actors": [{ "id": "governor", "x": 0.42, "z": 0.5, "pose": "holdUp", "expression": "smug", "holding": "paper", "holdingLabel": "SIGNED" }, { "id": "engineer", "x": 0.7, "z": 0.45, "pose": "stand", "expression": "happy" }],
+      "insert": { "type": "bigtext", "title": "30 DAYS", "lines": ["from earthquake to Field Act"], "color": "#f2c230" }, "transition": "flash"
+    },
+    {
+      "say": "School designs now needed state-approved standards, qualified designers, and independent plan review.",
+      "bg": "office", "time": "day", "framing": "full", "camera": "pushIn", "focus": "engineer",
+      "actors": [{ "id": "engineer", "x": 0.5, "z": 0.5, "pose": "hold", "expression": "determined", "holding": "magnifier" }],
+      "props": [{ "type": "paper", "x": 0.72, "z": 0.5, "label": "PLAN REVIEW" }], "transition": "cut"
+    },
+    {
+      "say": "Construction inspections helped make sure the approved design was actually built.",
+      "bg": "street", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "worker", "x": 0.35, "z": 0.55, "pose": "hammer", "expression": "determined", "holding": "hammer" }, { "id": "engineer", "x": 0.67, "z": 0.5, "pose": "hold", "expression": "determined", "holding": "paper" }],
+      "sfx": ["impact"], "transition": "cut"
+    },
+    {
+      "say": "The lesson was simple: the ground does not have to stop shaking for buildings to become safer.",
+      "bg": "classroom", "time": "day", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "teacher", "x": 0.4, "z": 0.5, "pose": "point", "expression": "happy" }, { "id": "student", "x": 0.65, "z": 0.55, "pose": "stand", "expression": "happy" }],
+      "insert": { "type": "bigtext", "title": "BUILD FOR THE SHAKING", "lines": ["the Field Act legacy"], "color": "#f2c230" }, "transition": "cut"
+    }
+  ]
+}

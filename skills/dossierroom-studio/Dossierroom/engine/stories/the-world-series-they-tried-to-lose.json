@@ -1,0 +1,117 @@
+{
+  "title": "The World Series They Tried to Lose",
+  "music": "curious",
+  "cast": {
+    "gandil": { "color": "#ece9df", "outfit": "jersey", "hat": "cap", "hatColor": "#34373b", "mustache": true, "hair": "none" },
+    "jackson": { "color": "#ece9df", "outfit": "jersey", "hat": "cap", "hatColor": "#34373b", "hair": "short", "hairColor": "#33291f" },
+    "weaver": { "color": "#ece9df", "outfit": "jersey", "hat": "cap", "hatColor": "#34373b", "hair": "short", "hairColor": "#5b3a24" },
+    "gambler": { "color": "#3d444a", "outfit": "suit", "hat": "bowler", "hatColor": "#20252a", "tie": "#a43a37", "mustache": true },
+    "reporter": { "color": "#596c78", "outfit": "vest", "hat": "bowler", "hatColor": "#343b40", "glasses": "round" },
+    "landis": { "color": "#4a4743", "outfit": "suit", "hat": "none", "hair": "old", "hairColor": "#d6d1c7", "mustache": true }
+  },
+  "shots": [
+    {
+      "say": "In nineteen nineteen, some of baseball's best players tried to lose the World Series on purpose.",
+      "bg": "field", "time": "day", "framing": "wide", "camera": "crashZoom", "focus": "gandil",
+      "actors": [{ "id": "gandil", "x": 0.5, "z": 0.55, "pose": "hold", "expression": "suspicious", "holding": "rock" }],
+      "props": [{ "type": "moneybag", "x": 0.76, "z": 0.55 }], "fx": ["exclaim"], "transition": "cut"
+    },
+    {
+      "say": "The Chicago White Sox were favorites against the Cincinnati Reds.",
+      "bg": "field", "time": "day", "framing": "full", "camera": "pushIn",
+      "actors": [{ "id": "jackson", "x": 0.35, "z": 0.55, "pose": "hips", "expression": "smug" }, { "id": "weaver", "x": 0.62, "z": 0.5, "pose": "stand", "expression": "happy" }],
+      "insert": { "type": "versus", "title": "1919 WORLD SERIES", "lines": ["CHICAGO WHITE SOX", "CINCINNATI REDS"], "color": "#f2c230" }
+    },
+    {
+      "say": "But a conspiracy was forming far away from the cheering crowd.",
+      "bg": "bar", "time": "night", "framing": "medium", "camera": "pushIn", "focus": "gambler",
+      "actors": [{ "id": "gandil", "x": 0.35, "z": 0.5, "pose": "crossed", "expression": "suspicious" }, { "id": "gambler", "x": 0.65, "z": 0.5, "pose": "talk", "expression": "smug" }],
+      "fx": ["darken"], "transition": "iris"
+    },
+    {
+      "say": "First baseman Chick Gandil discussed throwing the series for eighty thousand dollars.",
+      "bg": "bar", "time": "night", "framing": "full", "camera": "pushIn", "focus": "gandil",
+      "actors": [{ "id": "gandil", "x": 0.38, "z": 0.5, "pose": "holdUp", "expression": "smug", "holding": "paper", "holdingLabel": "THE FIX" }, { "id": "gambler", "x": 0.67, "z": 0.45, "pose": "stand", "expression": "grin" }],
+      "insert": { "type": "counter", "title": "THE PROMISED PAYOFF", "value": 80000, "prefix": "$", "lines": ["discussed by Gandil and Sullivan"], "color": "#7dda75" }, "sfx": ["cash"], "transition": "cut"
+    },
+    {
+      "say": "Eight players would ultimately be implicated, although their roles and guilt were not identical.",
+      "bg": "field", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "gandil", "x": 0.25, "z": 0.5, "pose": "crossed", "expression": "suspicious" }, { "id": "jackson", "x": 0.5, "z": 0.55, "pose": "stand", "expression": "neutral" }, { "id": "weaver", "x": 0.75, "z": 0.5, "pose": "stand", "expression": "worried" }],
+      "transition": "cut"
+    },
+    {
+      "say": "Buck Weaver attended meetings but said he took no money. He was punished for staying silent.",
+      "bg": "bar", "time": "night", "framing": "medium", "camera": "pushIn", "focus": "weaver",
+      "actors": [{ "id": "weaver", "x": 0.45, "z": 0.5, "pose": "shrug", "expression": "worried" }, { "id": "gambler", "x": 0.72, "z": 0.4, "pose": "point", "expression": "angry" }],
+      "insert": { "type": "bigtext", "title": "HE KNEW", "lines": ["and did not report it"], "color": "#ff8a70" }, "transition": "cut"
+    },
+    {
+      "say": "The extent of Shoeless Joe Jackson's participation remains disputed to this day.",
+      "bg": "field", "time": "day", "framing": "medium", "camera": "drift", "focus": "jackson",
+      "actors": [{ "id": "jackson", "x": 0.5, "z": 0.5, "pose": "stand", "expression": "neutral" }],
+      "fx": ["question"], "transition": "cut"
+    },
+    {
+      "say": "Before game one, a sudden rush of bets on Cincinnati made the odds move.",
+      "bg": "bar", "time": "day", "framing": "full", "camera": "crashZoom", "focus": "gambler",
+      "actors": [{ "id": "gambler", "x": 0.4, "z": 0.5, "pose": "hold", "expression": "grin", "holding": "money" }],
+      "fx": ["money"], "sfx": ["cash"],
+      "insert": { "type": "chart", "title": "MONEY ON CINCINNATI", "data": [2, 3, 4, 8, 10], "color": "#7dda75" }, "transition": "cut"
+    },
+    {
+      "say": "Reporters in the press box began comparing notes on suspicious plays.",
+      "bg": "office", "time": "day", "framing": "medium", "camera": "pushIn", "focus": "reporter",
+      "actors": [{ "id": "reporter", "x": 0.5, "z": 0.5, "pose": "hold", "expression": "suspicious", "holding": "pencil" }],
+      "props": [{ "type": "paper", "x": 0.72, "z": 0.55, "label": "ODD PLAYS" }], "sfx": ["paper"], "transition": "cut"
+    },
+    {
+      "say": "Pitcher Eddie Cicotte hit Cincinnati's first batter, reportedly signaling that the fix was on.",
+      "bg": "field", "time": "day", "framing": "full", "camera": "pushIn", "focus": "gandil",
+      "actors": [{ "id": "gandil", "x": 0.35, "z": 0.55, "pose": "reach", "expression": "determined" }, { "id": "weaver", "x": 0.7, "z": 0.5, "pose": "stand", "expression": "shocked" }],
+      "props": [{ "type": "rock", "x": 0.55, "z": 0.4, "scale": 0.5 }], "sfx": ["punch"], "transition": "cut"
+    },
+    {
+      "say": "But the gamblers failed to deliver every promised payment.",
+      "bg": "bar", "time": "night", "framing": "medium", "camera": "crashZoom", "focus": "gandil",
+      "actors": [{ "id": "gandil", "x": 0.36, "z": 0.5, "pose": "point", "expression": "furious" }, { "id": "gambler", "x": 0.67, "z": 0.45, "pose": "shrug", "expression": "smug" }],
+      "props": [{ "type": "moneybag", "x": 0.53, "z": 0.6, "scale": 0.5 }], "sfx": ["fail"], "transition": "cut"
+    },
+    {
+      "say": "Chicago won games six and seven, before losing game eight and the series.",
+      "bg": "field", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "jackson", "x": 0.35, "z": 0.55, "pose": "armsUp", "expression": "happy" }, { "id": "weaver", "x": 0.6, "z": 0.5, "pose": "stand", "expression": "worried" }],
+      "insert": { "type": "bigtext", "title": "CINCINNATI WINS", "lines": ["5 games to 3", "a best-of-nine series"], "color": "#f2c230" }, "transition": "cut"
+    },
+    {
+      "say": "The rumors did not disappear. A grand jury investigated in nineteen twenty.",
+      "bg": "courtroom", "time": "day", "framing": "full", "camera": "pushIn", "focus": "reporter",
+      "actors": [{ "id": "reporter", "x": 0.4, "z": 0.5, "pose": "holdUp", "expression": "determined", "holding": "paper", "holdingLabel": "GRAND JURY" }, { "id": "gandil", "x": 0.68, "z": 0.45, "pose": "stand", "expression": "worried" }],
+      "transition": "cut"
+    },
+    {
+      "say": "At trial, key signed confessions had vanished. All of the accused players were acquitted.",
+      "bg": "courtroom", "time": "day", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "gandil", "x": 0.35, "z": 0.5, "pose": "shrug", "expression": "surprised" }, { "id": "jackson", "x": 0.55, "z": 0.5, "pose": "stand", "expression": "neutral" }],
+      "props": [{ "type": "paper", "x": 0.75, "z": 0.55, "label": "MISSING" }], "sfx": ["gasp"], "transition": "cut"
+    },
+    {
+      "say": "Baseball's new commissioner, Judge Kenesaw Mountain Landis, did not care about the verdict.",
+      "bg": "courtroom", "time": "day", "framing": "close", "camera": "crashZoom", "focus": "landis",
+      "actors": [{ "id": "landis", "x": 0.5, "z": 0.5, "pose": "point", "expression": "determined" }],
+      "sfx": ["stamp"], "transition": "cut"
+    },
+    {
+      "say": "He banned all eight players from organized professional baseball for life.",
+      "bg": "courtroom", "time": "day", "framing": "wide", "camera": "pushIn",
+      "actors": [{ "id": "landis", "x": 0.5, "z": 0.45, "pose": "holdUp", "expression": "determined", "holding": "paper", "holdingLabel": "PERMANENTLY INELIGIBLE" }],
+      "insert": { "type": "counter", "title": "PLAYERS BANNED", "value": 8, "lines": ["despite the acquittals"], "color": "#ff8a70" }, "transition": "flash"
+    },
+    {
+      "say": "In twenty twenty-five, those deceased players were finally reinstated. The scandal still defines baseball's fight against gambling.",
+      "bg": "field", "time": "sunset", "framing": "wide", "camera": "pullOut",
+      "actors": [{ "id": "jackson", "x": 0.35, "z": 0.5, "pose": "stand", "expression": "sad" }, { "id": "weaver", "x": 0.62, "z": 0.45, "pose": "stand", "expression": "sad" }],
+      "insert": { "type": "timeline", "title": "A CENTURY LATER", "lines": ["1921: lifetime bans", "2025: posthumous reinstatement"], "color": "#f2c230" }, "transition": "dissolve"
+    }
+  ]
+}

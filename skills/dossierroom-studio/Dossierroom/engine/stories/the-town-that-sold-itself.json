@@ -1,0 +1,128 @@
+{
+  "title": "The Town That Sold Itself By Accident",
+  "music": "curious",
+  "cast": {
+    "clerk": { "color": "#2f6f8a", "outfit": "suit", "hat": "cap", "hatColor": "#1f4f63", "hair": "short", "hairColor": "#2a1a10", "glasses": "round", "build": "skinny" },
+    "mayor": { "color": "#8a4a2f", "outfit": "suit", "hat": "tophat", "hatColor": "#2a2a2a", "mustache": true, "build": "big" },
+    "buyer": { "color": "#3a7a4a", "outfit": "suit", "hat": "bowler", "hatColor": "#3a3a3a", "hair": "short", "hairColor": "#3a2a1a", "build": "normal" }
+  },
+  "shots": [
+    {
+      "say": "A clerk accidentally sold an entire town for nineteen dollars.",
+      "location": "street", "framing": "full", "camera": "pushIn", "focus": "clerk",
+      "actors": [{ "id": "clerk", "x": 0.45, "z": 0.5, "pose": "holdUp", "expression": "worried", "holding": "paper", "holdingLabel": "DEED" }],
+      "fx": ["dust"],
+      "beats": [{ "at": "nineteen", "expression": "shocked", "fx": "exclaim", "zoom": 1.08 }],
+      "transition": "cut"
+    },
+    {
+      "say": "It all started when the county ran out of money.",
+      "location": "office", "framing": "full", "camera": "pushIn", "focus": "mayor",
+      "actors": [{ "id": "mayor", "x": 0.5, "z": 0.5, "pose": "facepalm", "expression": "sad" }],
+      "props": [{ "type": "board", "x": 0.75, "z": 0.3, "label": "$0", "scale": 0.8 }],
+      "beats": [{ "at": "money", "expression": "worried", "fx": "sweat" }],
+      "transition": "dissolve"
+    },
+    {
+      "say": "So they listed every unpaid property at auction, one lot at a time.",
+      "location": "office", "framing": "medium", "camera": "panRight", "focus": "clerk",
+      "actors": [{ "id": "clerk", "x": 0.42, "z": 0.5, "pose": "type", "expression": "neutral" }],
+      "props": [
+        { "type": "desk", "x": 0.5, "z": 0.35, "scale": 1 },
+        { "type": "paper", "x": 0.5, "z": 0.5, "y": 196, "count": 3, "scale": 0.8 }
+      ],
+      "insert": { "type": "list", "title": "AT AUCTION", "lines": ["LOT 1  HOUSE", "LOT 2  BARN", "LOT 3  MAIN STREET"], "color": "#2f6f8a" },
+      "transition": "dissolve"
+    },
+    {
+      "say": "The clerk wrote the bids into the ledger.",
+      "location": "office", "framing": "close", "camera": "pushIn", "focus": "clerk",
+      "actors": [{ "id": "clerk", "x": 0.5, "z": 0.5, "pose": "type", "expression": "neutral" }],
+      "props": [{ "type": "book", "x": 0.5, "z": 0.55, "y": 210, "scale": 1.1, "label": "LEDGER" }],
+      "beats": [{ "at": "ledger", "expression": "smug" }],
+      "transition": "dissolve"
+    },
+    {
+      "say": "Then he copied one line too many.",
+      "location": "office", "framing": "medium", "camera": "crashZoom", "focus": "clerk",
+      "actors": [{ "id": "clerk", "x": 0.38, "z": 0.5, "pose": "hold", "expression": "shocked" }],
+      "props": [{ "type": "paper", "x": 0.74, "z": 0.35, "y": 150, "scale": 0.55, "label": "WHOLE TOWN", "rotate": -8 }],
+      "fx": ["shake"],
+      "sfx": ["paper"],
+      "beats": [{ "at": "too many", "expression": "shocked", "fx": "exclaim", "zoom": 1.12 }],
+      "transition": "cut"
+    },
+    {
+      "say": "Wait, how do you sell a whole town by accident?",
+      "location": "street", "framing": "full", "camera": "pullOut", "focus": "clerk",
+      "actors": [{ "id": "clerk", "x": 0.5, "z": 0.45, "pose": "shrug", "expression": "worried" }],
+      "props": [
+        { "type": "house", "x": 0.12, "z": 0.15, "scale": 0.45 },
+        { "type": "house", "x": 0.9, "z": 0.15, "scale": 0.45 },
+        { "type": "sign", "x": 0.76, "z": 0.3, "label": "FOR SALE", "scale": 0.6, "rotate": -6 }
+      ],
+      "fx": ["question"],
+      "transition": "cut"
+    },
+    {
+      "say": "You see, the auction was meant to sell debts, not dirt.",
+      "location": "office", "framing": "medium", "camera": "static", "focus": "clerk",
+      "actors": [{ "id": "clerk", "x": 0.38, "z": 0.5, "pose": "holdUp", "expression": "determined", "holding": "paper", "holdingLabel": "DEBT" }],
+      "beats": [{ "at": "dirt", "expression": "shocked", "fx": "exclaim" }],
+      "transition": "whip"
+    },
+    {
+      "say": "The buyer paid in cash and asked for the keys.",
+      "location": "street", "framing": "full", "camera": "pushIn", "focus": "buyer",
+      "actors": [
+        { "id": "buyer", "x": 0.4, "z": 0.5, "pose": "hold", "expression": "happy", "holding": "money" },
+        { "id": "clerk", "x": 0.7, "z": 0.45, "pose": "crossed", "expression": "worried", "facing": "left" }
+      ],
+      "beats": [
+        { "at": "cash", "actor": "buyer", "expression": "grin", "fx": "sparkle" },
+        { "at": "keys", "actor": "clerk", "pose": "facepalm", "expression": "sad" }
+      ],
+      "transition": "dissolve"
+    },
+    {
+      "say": "There were no keys. There was no paperwork either.",
+      "location": "office", "framing": "full", "camera": "drift", "focus": "buyer",
+      "actors": [
+        { "id": "buyer", "x": 0.35, "z": 0.5, "pose": "shrug", "expression": "surprised" },
+        { "id": "mayor", "x": 0.7, "z": 0.45, "pose": "facepalm", "expression": "sad", "facing": "left" }
+      ],
+      "props": [{ "type": "desk", "x": 0.5, "z": 0.3, "scale": 1 }],
+      "beats": [{ "at": "paperwork", "actor": "buyer", "expression": "angry", "fx": "exclaim" }],
+      "transition": "cut"
+    },
+    {
+      "say": "The county had to pass a law to undo its own sale.",
+      "location": "office", "framing": "medium", "camera": "pushIn", "focus": "mayor",
+      "actors": [
+        { "id": "mayor", "x": 0.4, "z": 0.5, "pose": "holdUp", "expression": "determined", "holding": "paper", "holdingLabel": "NEW LAW" },
+        { "id": "clerk", "x": 0.72, "z": 0.45, "pose": "stand", "expression": "worried", "facing": "left" }
+      ],
+      "beats": [{ "at": "law", "actor": "mayor", "expression": "smug", "fx": "sparkle" }],
+      "transition": "dissolve"
+    },
+    {
+      "say": "The buyer got his nineteen dollars back.",
+      "location": "street", "framing": "medium", "camera": "pushIn", "focus": "buyer",
+      "actors": [{ "id": "buyer", "x": 0.5, "z": 0.5, "pose": "hold", "expression": "sad", "holding": "money" }],
+      "insert": { "type": "counter", "title": "REFUNDED", "value": 19, "prefix": "$", "lines": ["exactly what he paid"], "color": "#3a7a4a" },
+      "transition": "cut"
+    },
+    {
+      "say": "And the town stayed exactly where it was.",
+      "location": "street", "framing": "wide", "camera": "pullOut", "focus": "mayor",
+      "actors": [{ "id": "mayor", "x": 0.5, "z": 0.55, "pose": "hips", "expression": "happy" }],
+      "props": [
+        { "type": "house", "x": 0.22, "z": 0.2, "scale": 0.5 },
+        { "type": "house", "x": 0.78, "z": 0.2, "scale": 0.5 },
+        { "type": "sign", "x": 0.66, "z": 0.35, "label": "NOT FOR SALE", "scale": 0.66, "rotate": 5 }
+      ],
+      "fx": ["sparkle"],
+      "transition": "cut"
+    }
+  ]
+}

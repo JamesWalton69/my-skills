@@ -1,0 +1,9 @@
+Use the attached/installed `factium-studio` skill and my `knowledgerium.env` (never print any secret values).
+
+Make [N] new Blender 3D Shorts for Factium (`knowledgerium`) completely end-to-end on this machine:
+1. Run pre-flight checks (`find_blender.py`, `check`, `next-serial`, and read `details.csv` to avoid duplicate topics).
+2. Write [N] original, fact-checked scripts (`~45–58s`, strong `What`/`Why`/`How` hook) and generate Cloud API voiceovers using `vo_elevenlabs.py` (never local Kokoro).
+3. Build procedural Blender 3D scenes using `add_mannequin()` and `kit.py` (zero external models required), inspect mid-shot QA stills first, and fix exposure/framing/water reflections before full rendering.
+4. Render full `1080×1920` MP4s headlessly, run `finish.py --sheet` (Title Case `#FFE042` captions, `-14 LUFS`, `<= 95 MB`), and visually inspect both `_sheet.jpg` and the final 5 seconds.
+5. Run `python tools/brand_ops.py queue --brand knowledgerium ... --style blender-3d` to upload to Cloudinary, update `details.csv`, and sync the Activepieces queue table.
+6. Report exact queued serial numbers, titles, durations, sizes, LUFS, and live Activepieces `ready` counts. Never hand back a DIY zip or tell me to render locally.

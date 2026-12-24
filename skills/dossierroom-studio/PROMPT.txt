@@ -1,0 +1,9 @@
+Use the attached/installed `dossierroom-studio` skill and my `Dossierroom.env` (never print any secret values).
+
+Make [N] new BEANMEN Shorts for Dossier Room completely end-to-end on this machine:
+1. Run pre-flight checks (`check`, `next-serial`, and read `details.csv` to avoid duplicate topics).
+2. Write or pick [N] original, fact-checked stories (`~45–75s`). Every title MUST pass `python Dossierroom/engine/scripts/check_hook.py "<Title>"` (question/stakes hook, no banned horror words).
+3. Use Cloud API voices only (`scripts/tts.py` via ElevenLabs/Deepgram — never local edge-tts/Kokoro) and render full `1080×1920` MP4s (`-14 LUFS`) with `#ffe042` active-word captions.
+4. Visually inspect a contact sheet for every video before uploading.
+5. Run `python tools/brand_ops.py queue --brand Dossierroom ... --style beanmen` to auto-compress (`<= 95 MB`), upload to Cloudinary, update `details.csv`, and sync the Activepieces queue table.
+6. Confirm exact queued serial numbers, titles, durations, sizes, LUFS, and live Activepieces `ready` counts. Never hand back a DIY zip or tell me to render locally.

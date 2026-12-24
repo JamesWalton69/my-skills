@@ -1,0 +1,119 @@
+{
+  "title": "Why Lunchtime Made the Great Kanto Earthquake Worse",
+  "music": "tense",
+  "cast": {
+    "resident": { "color": "#bc6146", "outfit": "shirt", "hair": "short", "hairColor": "#242020" },
+    "cook": { "color": "#eee9df", "outfit": "apron", "hat": "bandana", "hatColor": "#eee9df", "hair": "none" },
+    "firefighter": { "color": "#a83c31", "outfit": "uniform", "hat": "helmet", "hatColor": "#d2aa42" },
+    "planner": { "color": "#3f566a", "outfit": "suit", "glasses": "round", "hair": "parted", "hairColor": "#292322" },
+    "teacher": { "color": "#526c5c", "outfit": "dress", "hair": "bun", "hairColor": "#292322" }
+  },
+  "shots": [
+    {
+      "say": "Tokyo's deadliest earthquake struck just before noon. Lunch helped turn the shaking into a firestorm.",
+      "bg": "kitchen", "time": "day", "framing": "full", "camera": "crashZoom", "focus": "cook",
+      "actors": [{ "id": "cook", "x": 0.5, "z": 0.5, "pose": "hold", "expression": "shocked", "holding": "plate" }],
+      "props": [{ "type": "fire", "x": 0.78, "z": 0.45, "scale": 0.75 }],
+      "fx": ["shake", "fire"], "sfx": ["rumble"], "transition": "cut"
+    },
+    {
+      "say": "At eleven fifty-eight on September first, nineteen twenty-three, the ground beneath the Kanto region ruptured.",
+      "bg": "city", "time": "day", "framing": "wide", "camera": "pushIn",
+      "props": [{ "type": "clock", "x": 0.25, "z": 0.35 }],
+      "insert": { "type": "timeline", "title": "SEPTEMBER 1, 1923", "lines": ["11:58 AM", "Tokyo and Yokohama"] }, "sfx": ["clock"]
+    },
+    {
+      "say": "The magnitude eight earthquake shook Tokyo, Yokohama, and the surrounding provinces.",
+      "bg": "city", "time": "day", "framing": "wide", "camera": "static",
+      "actors": [{ "id": "resident", "x": 0.42, "z": 0.6, "pose": "cower", "expression": "scared" }],
+      "props": [{ "type": "building", "x": 0.72, "z": 0.2, "scale": 1.2 }],
+      "fx": ["shake", "cracks", "debris"], "sfx": ["rumble"], "transition": "cut"
+    },
+    {
+      "say": "Buildings collapsed, roads buckled, and vital water pipes broke.",
+      "bg": "street", "time": "day", "framing": "wide", "camera": "panRight",
+      "actors": [{ "id": "resident", "x": 0.25, "z": 0.6, "pose": "run", "expression": "scared" }],
+      "props": [{ "type": "house", "x": 0.62, "z": 0.25, "rotate": -14 }, { "type": "pipe", "x": 0.75, "z": 0.6, "rotate": 20 }],
+      "fx": ["debris", "shake"], "sfx": ["crash"], "transition": "cut"
+    },
+    {
+      "say": "But the earthquake itself was only the beginning.",
+      "bg": "street", "time": "day", "framing": "medium", "camera": "crashZoom", "focus": "resident",
+      "actors": [{ "id": "resident", "x": 0.5, "z": 0.5, "pose": "reach", "expression": "shocked" }],
+      "fx": ["exclaim"], "transition": "cut"
+    },
+    {
+      "say": "Across densely packed wooden neighborhoods, families had been cooking the midday meal.",
+      "bg": "kitchen", "time": "day", "framing": "full", "camera": "pushIn", "focus": "cook",
+      "actors": [{ "id": "cook", "x": 0.37, "z": 0.55, "pose": "hold", "expression": "worried", "holding": "cup" }],
+      "props": [{ "type": "fire", "x": 0.72, "z": 0.5, "scale": 0.7 }], "transition": "dissolve"
+    },
+    {
+      "say": "The shaking overturned charcoal braziers and cooking fires among wooden homes.",
+      "bg": "kitchen", "time": "day", "framing": "full", "camera": "crashZoom",
+      "actors": [{ "id": "cook", "x": 0.32, "z": 0.6, "pose": "armsUp", "expression": "scared" }],
+      "props": [{ "type": "fire", "x": 0.63, "z": 0.55, "scale": 1.1 }],
+      "fx": ["fire", "shake"], "sfx": ["fire"], "transition": "cut"
+    },
+    {
+      "say": "Strong winds from a nearby typhoon carried the flames from building to building.",
+      "bg": "street", "time": "sunset", "framing": "wide", "camera": "panRight",
+      "props": [{ "type": "house", "x": 0.25, "z": 0.25 }, { "type": "house", "x": 0.72, "z": 0.25 }],
+      "fx": ["fire", "smoke", "speedlines"], "sfx": ["wind"], "transition": "cut"
+    },
+    {
+      "say": "Within half an hour, more than one hundred major fires were burning across Tokyo.",
+      "bg": "city", "time": "sunset", "framing": "wide", "camera": "pullOut",
+      "fx": ["fire", "smoke", "debris"],
+      "insert": { "type": "counter", "title": "FIRES WITHIN 30 MINUTES", "value": 130, "prefix": ">", "lines": ["across Tokyo"], "color": "#ff694f" }
+    },
+    {
+      "say": "Broken water mains left firefighters struggling to stop the spreading firestorms.",
+      "bg": "street", "time": "sunset", "framing": "full", "camera": "pushIn", "focus": "firefighter",
+      "actors": [{ "id": "firefighter", "x": 0.38, "z": 0.55, "pose": "hold", "expression": "determined", "holding": "pipe" }],
+      "props": [{ "type": "fire", "x": 0.75, "z": 0.35, "scale": 1.3 }],
+      "fx": ["fire", "smoke"], "sfx": ["fire"], "transition": "cut"
+    },
+    {
+      "say": "Crowds fled toward open spaces, but some refuges became deadly traps.",
+      "bg": "field", "time": "sunset", "framing": "wide", "camera": "pushIn",
+      "actors": [{ "id": "resident", "x": 0.36, "z": 0.6, "pose": "run", "expression": "scared" }, { "id": "cook", "x": 0.54, "z": 0.55, "pose": "run", "expression": "scared" }],
+      "props": [{ "type": "bag", "x": 0.68, "z": 0.6 }], "fx": ["smoke", "debris"], "transition": "cut"
+    },
+    {
+      "say": "At the Honjo Clothing Depot, a fire whirl killed roughly forty thousand people who had gathered there.",
+      "bg": "field", "time": "night", "framing": "wide", "camera": "pullOut",
+      "props": [{ "type": "building", "x": 0.65, "z": 0.2, "scale": 1.1 }],
+      "fx": ["fire", "smoke", "darken"],
+      "insert": { "type": "counter", "title": "HONJO CLOTHING DEPOT", "value": 40000, "prefix": "≈ ", "lines": ["lives lost in the fire whirl"], "color": "#ff694f" }, "transition": "cut"
+    },
+    {
+      "say": "The disaster's death toll exceeded one hundred thousand, with most deaths caused by fire.",
+      "bg": "void", "framing": "wide", "camera": "pushIn",
+      "insert": { "type": "bigtext", "title": "OVER 100,000", "lines": ["dead", "fire caused most casualties"], "color": "#ff8a70" }
+    },
+    {
+      "say": "Amid the chaos, false rumors also fueled horrific massacres of Koreans and others.",
+      "bg": "street", "time": "night", "framing": "medium", "camera": "pushIn",
+      "actors": [{ "id": "resident", "x": 0.35, "z": 0.55, "pose": "crossed", "expression": "angry" }, { "id": "planner", "x": 0.67, "z": 0.5, "pose": "stand", "expression": "worried" }],
+      "fx": ["darken"], "transition": "dissolve"
+    },
+    {
+      "say": "The catastrophe was natural. The violence that followed was not.",
+      "bg": "void", "framing": "wide", "camera": "static",
+      "insert": { "type": "bigtext", "title": "REJECT THE RUMORS", "lines": ["remember every victim"], "color": "#f2c230" }
+    },
+    {
+      "say": "Reconstruction later brought wider roads, new bridges, and more public spaces.",
+      "bg": "city", "time": "day", "framing": "wide", "camera": "panRight", "focus": "planner",
+      "actors": [{ "id": "planner", "x": 0.35, "z": 0.55, "pose": "holdUp", "expression": "determined", "holding": "map" }],
+      "props": [{ "type": "building", "x": 0.72, "z": 0.25, "scale": 1.2 }], "transition": "cut"
+    },
+    {
+      "say": "Japan now marks September first as Disaster Prevention Day, with drills held across the country.",
+      "bg": "classroom", "time": "day", "framing": "full", "camera": "pushIn", "focus": "teacher",
+      "actors": [{ "id": "teacher", "x": 0.4, "z": 0.5, "pose": "point", "expression": "determined" }, { "id": "resident", "x": 0.65, "z": 0.55, "pose": "cower", "expression": "neutral", "scale": 0.8 }],
+      "insert": { "type": "bigtext", "title": "PREPARE", "lines": ["secure cooking fires", "know your evacuation route"], "color": "#f2c230" }, "transition": "cut"
+    }
+  ]
+}
