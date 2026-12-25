@@ -15,7 +15,7 @@ A personal collection of reusable **Agent Skills** (`SKILL.md`) for social brand
 | **`dossierroom-studio`** | End-to-end BEANMEN animated story Shorts studio for Dossier Room (Remotion + R3F hybrid 3D/2D sets, `check_hook.py` question-hook linter, `#ffe042` active-word captions, Cloud API TTS `-14 LUFS`, Linux `swangle` fallback, Cloudinary upload, Activepieces sync, and Buffer publishing). | [`skills/dossierroom-studio/SKILL.md`](skills/dossierroom-studio/SKILL.md) |
 | **`factium-studio`** | End-to-end headless Blender 4.4+/5.x Eevee 3D animated Shorts studio for Factium (`knowledgerium`), procedural rigged mannequins (bundled CC0 `UAL1_Standard.glb`), Cloud API TTS (`vo_elevenlabs.py`), Title Case `#FFE042` captions, `-14 LUFS` / `<= 95 MB` mastering, Cloudinary upload, Activepieces sync, and Buffer publishing. | [`skills/factium-studio/SKILL.md`](skills/factium-studio/SKILL.md) |
 | **`gdrive-to-gphotos-bulk`** | Bulk-uploads thousands of photos/videos from Google Drive folders & subfolders into Google Photos via browser automation (`browse` / Playwright) using lazy-load pagination fixes, freeze-safe chunked `Shift+Click` selection, reverse-sort bracketed batching, automatic retry handling, and exact filename-boundary verification. | [`skills/gdrive-to-gphotos-bulk/SKILL.md`](skills/gdrive-to-gphotos-bulk/SKILL.md) |
-| **`lecture-video-to-latex`** | 7-phase gated pipeline converting recorded online class videos (iPad GoodNotes/Noteful/Apple Notes/Freeform screen shares or slides) into crisp board-screenshot PDFs + offline `faster-whisper` voice transcripts → chunked exact LaTeX notes with TikZ diagrams → multi-pass compiled PDFs (`Tectonic`/`pdflatex`) → double-checked adversarial board + audio verification. | [`skills/lecture-video-to-latex/SKILL.md`](skills/lecture-video-to-latex/SKILL.md) |
+| **`lecture-video-to-latex`** | 7-phase gated pipeline converting recorded online class videos (iPad GoodNotes/Noteful/Apple Notes/Freeform screen shares or slides) into full board-screenshot PDFs + offline `faster-whisper` voice transcripts → chunked exact LaTeX notes with TikZ diagrams → full Q&A PDF **plus** optional clean Mains-separated Questions-Only PDF (default: Yes; removes written-year questions, honors user remove/include overrides, asks per video on spoken-only years) → double-checked adversarial board + audio + separation verification. | [`skills/lecture-video-to-latex/SKILL.md`](skills/lecture-video-to-latex/SKILL.md) |
 
 ---
 
@@ -66,8 +66,8 @@ my-skills/
     └── lecture-video-to-latex/
         ├── SKILL.md
         ├── references/        # chunk_transcriber_prompt, verification_audit_prompt
-        ├── resources/         # preamble_template.tex
-        └── scripts/           # extract_class_pdf, drop_pdf_pages, export_board_pages, transcribe_audio, audit_typed_pdf
+        ├── resources/         # preamble_template.tex, questions_only_template.tex
+        └── scripts/           # extract_class_pdf, drop_pdf_pages, export_board_pages, transcribe_audio, audit_typed_pdf, audit_questions_pdf
 ```
 
 ---

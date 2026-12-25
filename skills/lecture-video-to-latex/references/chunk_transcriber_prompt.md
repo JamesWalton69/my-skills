@@ -26,12 +26,18 @@ STRICT RULES:
    - **Never** let Whisper speech override clearly written board math! If board says `X` and audio says `Y`, keep `X` verbatim and add `\textcolor{checkamber}{[Check: board writes X, audio @ HH:MM:SS says Y]}` (Whisper can mishear `"two"`/`"to"`, `"pi"`/`"pie"`, `"B"`/`"D"`, `"n"`/`"m"`).
 5. MIXED/REFERENCED PAGES: If a page contains an unrelated or earlier-topic flash/note, STILL transcribe it completely, tag it `% APPENDIX_CANDIDATE: p.X | HH:MM:SS`, and wrap it in `\subsection*{... [p.X | HH:MM:SS]}` so the assembler isolates it into the Appendix without losing anything.
 6. DIAGRAMS/FIGURES: Recreate every figure cleanly with compilable `tikz` (using only standard TikZ + `arrows.meta,calc,angles,quotes,patterns,decorations.pathmorphing`, NO external images, NO overlapping labels, width <= 0.85\textwidth, use `fill=white, inner sep=1pt` halos when labels sit near lines). If too intricate for clean TikZ, use a structured `tcolorbox` Diagram Description box listing every label, dimension, angle, direction, arrow, medium/index, and boundary condition.
-7. FORMATTING:
+7. FORMATTING & MAINS YEAR METADATA:
+   - Right before EVERY `\subsection{...}` (or `\subsection*{...}`), emit a metadata comment so the assembler can cleanly build the optional Questions-Only PDF without losing anything:
+     `% ITEM_META: qnum=<orig_num|unnumbered> | type=<question|partial_question|theory|appendix> | written_year=<exact_year_or_none> | spoken_year=<year@HH:MM:SS_or_none>`
+     - `written_year`: Record ONLY actual exam-year tags written on the board (e.g., `2023`, `(2022)`, `[JEE Main 2024]`, `'23`). Do NOT confuse normal physical numbers (`2000 Hz`, `2020 rpm`) or UI/student labels with exam years!
+     - `spoken_year`: Record if the teacher mentions an exam year in `<AUDIO_TXT>` without writing it on the board (include exact timestamp `@HH:MM:SS`).
+     - `type`: `question` (complete stated problem), `partial_question` (incomplete or setup/diagram-only problem), `theory` (derivation/concept note), or `appendix` (unrelated/earlier-topic flash).
+   - Keep `\textbf{Problem:}` cleanly separated from `\textbf{Solution:}` (and if a diagram contains solved currents/charges/ticks/circles added during solving, note in a comment `% SOLVED_OVERLAYS: ...` what must be stripped if extracted into the clean Questions-Only PDF!).
    - Use `\subsection{Short Title [p.X--Y | HH:MM:SS]}` (no raw unescaped `#`, `_`, `%`, `&` in titles/text; use `\texorpdfstring{...}{...}` for math inside titles!).
-   - Inside each problem, separate `\textbf{Problem:}` and `\textbf{Solution:}` using `align*` (break long lines cleanly so no `Overfull \hbox` on A4 11pt with 1.9cm margins!).
+   - Format solutions using `align*` (break long lines cleanly so no `Overfull \hbox` on A4 11pt with 1.9cm margins!).
    - Box every final answer with `\boxed{...}`. Use `\mathrm{d}` for differentials.
    - If the chunk starts or ends mid-problem, add `% STARTS_MID_PROBLEM:` or `% ENDS_MID_PROBLEM:` describing what crosses the boundary.
 8. TRAILING METADATA: At the very end of the file, include a LaTeX comment block mapping EVERY page `p.<START>..p.<END>` (exact footer timestamp, shown range if printed, baked-in footer slide number if different, and mapping: `Main` / `APPENDIX_CANDIDATE` / `DUPLICATE of p.X` / `BLANK`), plus `% FORMULA: ...` comments for every final formula or identity in this chunk.
 
-When finished, reply concisely with: output path, exact pages covered, list of problems/topics, boundary flags, and all `[unclear]`/`[clipped]`/`[Check]`/`[Audio]` items.
+When finished, reply concisely with: output path, exact pages covered, list of problems/topics (noting each item's `type`, `written_year`, and `spoken_year`), boundary flags, and all `[unclear]`/`[clipped]`/`[Check]`/`[Audio]` items.
 ```

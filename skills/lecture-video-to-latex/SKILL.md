@@ -12,21 +12,30 @@ description: >-
 
 # Lecture Video to Verified LaTeX PDF
 
-End-to-end, 100% free & local pipeline: **Video File → Crisp Board-Screenshot PDF + Timestamped Audio Transcript (`faster-whisper`) → Chunked Audio-Cross-Checked LaTeX → Compiled PDF → Double-Checked Adversarial Verification (Board + Audio) → Final Verified Delivery**.
+End-to-end, 100% free & local pipeline: **Video File → User Options (Mains Year Separation, Default: Yes) → Full Board-Screenshot PDF + Timestamped Audio Transcript (`faster-whisper`) → Chunked Audio-Cross-Checked LaTeX → Full Typed Q&A PDF (+ Optional Clean Questions-Only PDF) → Double-Checked Adversarial Verification (Board + Audio + Separation) → Final Verified Delivery**.
 
 Use helper scripts in `./scripts/`, template in `./resources/`, and subagent prompts in `./references/`. Keep all intermediate PNGs, logs, chunks, and contact sheets inside a scratch folder (`<Artifact Directory Path>/scratch/<slug>/` or a temp dir) so the final output folder stays spotless.
 
 ---
 
-## Phase 0 — Triage & Tool Check
+## Phase 0 — Pre-Flight Options, Triage & Tool Check
 
-1. **Inspect input video(s):** Verify file path(s), size, resolution, duration, and keyframe gap via `ffprobe`.
+1. **Ask the user for lecture options upfront** (use `ask_question` whenever available; skip any option the user already specified in their prompt — **do NOT assume silently**):
+   - **Mains year separation? (Default: Yes)** — *"Does this video have exam-year tags (e.g., `2023`, `2024`, JEE Mains) needed for separation?"*
+     - If **Yes** → generate **both** PDFs (after FIRST building the full raw board-screenshot PDF `<stem>_Notes.pdf` capturing every page change):
+       1. `<stem>_Notes_Typed_Notes.pdf` (+ `.tex`) — **ALL** questions and answers (with and without years), derivations, formulas, appendix, audit table.
+       2. `<stem>_Questions_Only.pdf` (+ `.tex`) — **ONLY clean questions** without a written exam year (plus/minus user overrides), compact exam sheet renumbered `Q1, Q2, ...`, keeping `[partial]` setups and skipping theory/formulas/appendix.
+     - If **No** → build only `<stem>_Notes.pdf` + `<stem>_Notes_Typed_Notes.pdf` (+ `.tex`).
+   - **Custom include / exclude overrides** — *"Any specific question numbers/topics to force-remove or force-include in the Questions-Only PDF (or specific year filter)?"* (Users often supply these alongside the video path.)
+   - **Audio language (optional)** — Default `auto` (works for English + Bengali/Hindi code-switched lectures); confirm only if needed.
+   - *(Note on spoken-only years: if a question has **no written year** on the board, **but** the teacher **speaks** a year in audio, **pause in Phase 4 and ask the user per video** whether to exclude or keep it in the Questions-Only PDF!)*
+2. **Inspect input video(s):** Verify file path(s), size, resolution, duration, and keyframe gap via `ffprobe`.
    - In folder mode, skip short clips/reels/test videos unless the user explicitly asks to include them.
    - Sample a frame near 45% duration to confirm layout type:
      - **iPad/tablet screen share** (GoodNotes, Noteful, Apple Notes, Freeform inside Google Meet/Zoom) → supported natively by `extract_class_pdf.py` (per-frame dynamic cropping handles centered, sidebar, and chat-panel layouts).
      - **Generic slide/PDF screen share** → supported natively by `extract_class_pdf.py`.
      - **Physical paper notebook / webcam feed** → flag explicitly to the user; use a fixed portrait crop + frame-correlation sharpness selector rather than iPad header detection.
-2. **Verify local tools:**
+3. **Verify local tools:**
    - Python packages: `cv2`, `numpy`, `pymupdf`, `PIL`, `faster_whisper` (for offline voice cross-verification).
    - Video tools: `ffmpeg`, `ffprobe`.
    - LaTeX compiler: `tectonic`, `pdflatex`, `xelatex`, or `lualatex`.
@@ -89,20 +98,25 @@ Never feed a 40–130 page lecture into one generation pass (causes skipped step
    - **Concurrency cap:** Run at most **2–4** concurrent transcription subagents to avoid API `429 RESOURCE_EXHAUSTED` errors. If a subagent hits 429, fall back to smaller batches or direct sequential transcription.
    - Every chunk transcriber must inspect **every single PNG** in its range with `read_file` **AND** read its matching `chunk_XX.txt` audio slice to recover toolbar-occluded statements, clarify illegible ink (`[Audio @ HH:MM:SS: ...]`), catch verbal shortcuts/corrections, and flag board-vs-audio mismatches (`[Check: ...]`) without silently altering board math.
    - Merge scrolling overlaps without duplicating lines, mark illegible/cut-off ink with `[unclear: ...]` / `[clipped: ...]`, recreate figures in compilable `tikz` (or structured `tcolorbox`), isolate unrelated/earlier-topic flashes as `% APPENDIX_CANDIDATE`, tag `% STARTS_MID_PROBLEM` / `% ENDS_MID_PROBLEM`, and end with a complete page-map + `% FORMULA:` comment block.
+   - **Record Mains year & item metadata** before every `\subsection` (and inside `% ITEM_META:` comments): `% ITEM_META: qnum=... | type=question|partial_question|theory|appendix | written_year=2023|none | spoken_year=2023@HH:MM:SS|none`. Never confuse normal numeric quantities (`2000 Hz`, `2020 rpm`) or UI names with exam years!
    - Prefer `\mathrm{d}` over `\dd{}` for differentials so notation is clean and unambiguous across engines.
 
 ---
 
-## Phase 4 — Assemble Cohesive `.tex` & Compile Multi-Pass PDF
+## Phase 4 — Assemble `.tex` File(s) & Compile Multi-Pass PDF(s)
 
-1. Start from [preamble_template.tex](./resources/preamble_template.tex) (deep navy/slate headings, amber `[Check]`, muted crimson `[unclear]`, `tcolorbox`, `booktabs`, `longtable`, `tikz`, `fancyhdr`, `hyperref`).
+> **Always build the full board-screenshot PDF (`<stem>_Notes.pdf`) first**, then assemble `<stem>_Notes_Typed_Notes.tex` with **all** questions and answers. When Mains year separation = **Yes**, also assemble `<stem>_Questions_Only.tex`.
+
+### 4A. Full Complete Typed Notes (`<stem>_Notes_Typed_Notes.tex` → `.pdf`)
+1. Start from [preamble_template.tex](./resources/preamble_template.tex) (deep navy/slate headings, amber `[Check]`, muted crimson `[unclear]`, teal `[Audio]`, `tcolorbox`, `booktabs`, `longtable`, `tikz`, `fancyhdr`, `hyperref`).
 2. Stitch all chunks cleanly into `<out_dir>\<stem>_Notes_Typed_Notes.tex`:
    - **Merge boundary splits** seamlessly (problems starting at the end of chunk `k` and continuing in chunk `k+1`, or revisited pages later in the recording). Keep zero duplicates and zero blended distinct problems.
    - **Organize chronologically** under clear `\section{...}` topic headings.
    - **Move all `% APPENDIX_CANDIDATE` blocks** into `\section*{Appendix: Briefly Referenced Pages}` (added to TOC via `\addcontentsline`).
    - **Include `\section{Key Formulas \& Shortcuts}`** consolidating every `% FORMULA:` item and final boxed result (main + appendix).
    - **Include `\section*{Page Coverage Audit}`** using `longtable` + `booktabs` mapping **every single PDF page `1..N`** (note any baked-in footer offset if intro pages were dropped in Phase 1!), exact timestamp, mapped section/appendix, and status.
-   - **Strip draft markers** (`STARTS_MID_PROBLEM`, `ENDS_MID_PROBLEM`, `APPENDIX_CANDIDATE`) from the assembled final `.tex`.
+   - When Mains year separation = **Yes**, add a concise `\subsection*{Mains Year Separation Summary}` inside the Full Notes PDF (after the Coverage Audit) listing each item's written/spoken year, user override, and `Included (Q#)` vs `Excluded (reason)`.
+   - **Strip draft markers** (`STARTS_MID_PROBLEM`, `ENDS_MID_PROBLEM`, `APPENDIX_CANDIDATE`, `ITEM_META`) from the final `.tex`.
 3. **Compile on a space-free scratch copy** (critical on Windows with Tectonic + `hyperref`, which can emit MD5 rerun errors when `\jobname` contains spaces):
    ```powershell
    Copy-Item "<out_dir>\<stem>_Notes_Typed_Notes.tex" "<scratch>\build\doc.tex" -Force
@@ -111,11 +125,31 @@ Never feed a 40–130 page lecture into one generation pass (causes skipped step
    ```
    *(If using `pdflatex` / `xelatex` instead of `tectonic`, run it **twice** so the TOC and bookmarks resolve.)*
 
+### 4B. Clean Questions-Only PDF (`<stem>_Questions_Only.tex` → `.pdf`, when separation = Yes)
+1. **Build `<scratch>\separation_manifest.json`** listing every item from the chunks: `id`, `title`, `qnum`, `type` (`question`/`partial_question`/`theory`/`appendix`), `written_year`, `spoken_year`, `override` (`remove`/`include`/null), `user_decided` (bool), and `decision` (`include`/`exclude`/`skip`).
+2. **Spoken-only year pause gate (mandatory):** If ANY item has `written_year == "none"` AND `spoken_year != "none"` AND `type` is `question`/`partial_question`:
+   - **STOP and ask the user per video** (`ask_question`) listing every such question, its short statement, and the spoken quote/timestamp — let the user decide **exclude** or **keep**, and set `"user_decided": true`.
+3. **Default inclusion rule:**
+   - Include if `type` is `question` or `partial_question` AND `written_year == "none"` (unless spoken-only-year decision or user `remove` excludes it).
+   - Force-include if user specified it in the `include` override list (even if it has a written year).
+   - Skip `theory` derivations, formula sheets, and unrelated `appendix` flashes.
+4. **Assemble `<out_dir>\<stem>_Questions_Only.tex`** using [questions_only_template.tex](./resources/questions_only_template.tex):
+   - Renumber sequentially with `\examq` (complete questions) and `\examqpartial` (partial/setup-only questions tagged **`[partial]`**), separated by `\qsep`.
+   - **Strictly clean exam sheet:** NO solutions, NO boxed answers, NO answer blanks/extra workspace, NO source timestamps, NO `[p.X]`, NO `[Check]`, NO `[Audio]`, NO Key Formulas, NO Appendix, NO Coverage Audit.
+   - **Clean question diagrams:** Keep only diagrams/circuits/graphs/options belonging to the question statement; **strip** solved currents/charges, ticks/circles on correct MCQ options, final result annotations, or answer hints!
+   - Keep a neutral `[unclear: ...]` / `[clipped: ...]` tag **only** when question-statement ink itself is genuinely unreadable/cut off (never invent numbers).
+5. **Compile on a space-free scratch copy:**
+   ```powershell
+   Copy-Item "<out_dir>\<stem>_Questions_Only.tex" "<scratch>\build\questions.tex" -Force
+   tectonic.exe -X compile "<scratch>\build\questions.tex" --outdir "<scratch>\build" --keep-logs
+   Copy-Item "<scratch>\build\questions.pdf" "<out_dir>\<stem>_Questions_Only.pdf" -Force
+   ```
+
 ---
 
 ## Phase 5 — Automated & Visual Build Verification Gate
 
-Run [audit_typed_pdf.py](./scripts/audit_typed_pdf.py):
+Run [audit_typed_pdf.py](./scripts/audit_typed_pdf.py) on the full notes PDF:
 ```powershell
 python "<skill_dir>\scripts\audit_typed_pdf.py" `
   --typed-pdf "<out_dir>\<stem>_Notes_Typed_Notes.pdf" `
@@ -123,15 +157,23 @@ python "<skill_dir>\scripts\audit_typed_pdf.py" `
   --expected-pages <N> `
   --meta "<scratch>\pages\meta.json" `
   --log "<scratch>\build\doc.log" `
-  --out-dir "<scratch>\audit"
+  --out-dir "<scratch>\audit" `
+  --strict-log
+```
+When Mains year separation = **Yes**, also run [audit_questions_pdf.py](./scripts/audit_questions_pdf.py) on the Questions-Only PDF:
+```powershell
+python "<skill_dir>\scripts\audit_questions_pdf.py" `
+  --questions-pdf "<out_dir>\<stem>_Questions_Only.pdf" `
+  --questions-tex "<out_dir>\<stem>_Questions_Only.tex" `
+  --log "<scratch>\build\questions.log" `
+  --manifest "<scratch>\separation_manifest.json" `
+  --out-dir "<scratch>\audit_q" `
+  --strict-log
 ```
 **Gate requirements before moving to Phase 6:**
-- `0` LaTeX errors, `0` undefined references, `0` `Overfull \hbox > 10pt` (target `0` total), `0` `Underfull \hbox` warnings.
-- Audit table rows match `1..N` exactly (`missing=[]`, `dups=[]`, `extra=[]`, `timestamp_mismatches=0`).
-- Zero leftover draft markers (`STARTS_MID_PROBLEM`, `ENDS_MID_PROBLEM`, `APPENDIX_CANDIDATE`, `CONTINUE_FROM_PAGE`).
-- Every `??` hit verified as literal teacher notation (e.g., `T = ??`), NOT a broken LaTeX reference.
-- Zero unintentional sparse/orphan pages.
-- Visually inspect **all** generated `typed_sheet_*.jpg` contact sheets with `read_file`.
+- Full Notes PDF: `0` LaTeX errors, `0` undefined refs, `0` `Overfull \hbox > 10pt` (target `0` total), `0` `Underfull \hbox`, audit table `1..N` exact (`missing=[]`, `dups=[]`, `extra=[]`, `timestamp_mismatches=0`), zero leftover draft markers, every `??` verified as literal teacher notation, zero orphan pages.
+- Questions-Only PDF (if generated): `0` LaTeX errors/undefined refs/overfulls, strictly sequential `Q1..QM`, **0** solution/hint/timestamp/`[Check]`/`[Audio]`/`\boxed` leaks, `unresolved_spoken_year=0`, manifest include count matches `M`, every 4-digit year-like token confirmed non-exam (or user-overridden).
+- Visually inspect **all** generated `typed_sheet_*.jpg` **and** `questions_sheet_*.jpg` contact sheets with `read_file`.
 
 ---
 
@@ -143,7 +185,7 @@ python -u "<skill_dir>\scripts\transcribe_audio.py" "<video.mp4>" --from-tex "<o
 ```
 *(Skip only if the video has no audio track.)*
 
-Then read [verification_audit_prompt.md](./references/verification_audit_prompt.md) and run all **7 checks** (6 verification checks + Verdict) **independently**:
+Then read [verification_audit_prompt.md](./references/verification_audit_prompt.md) and run all checks **independently** (Checks 1–6 for single PDF, Checks 1–7 when Questions-Only PDF is generated, plus Verdict):
 - Prefer a **fresh-context verifier subagent** (`self`) with zero transcription history so it checks adversarially.
 - **Fallback:** If the subagent fails with `429 RESOURCE_EXHAUSTED`, perform the exact same checks directly in the current session — **never skip this phase**.
 - Side-by-side comparison requirements:
@@ -153,15 +195,18 @@ Then read [verification_audit_prompt.md](./references/verification_audit_prompt.
   4. **Diagram & Figure Check** — re-render TikZ-heavy typed pages at **150 DPI** (`--render-pages`) and inspect visually for label touches, overlaps, clipping, missing arrows, or inverted geometry.
   5. **Duplicate / Overlap Check** — inspect every chunk seam and revisited scroll page.
   6. **PDF Visual & Formatting Check** — inspect every contact sheet + Title/TOC, Key Formulas, and Audit `longtable`.
-  7. **Verdict Scorecard** — `Check 1..6 | Status | Issues Found`, ending with `FINAL STATUS: PASS (Ready to Study)` or `FINAL STATUS: NEEDS FIXES (<count> issues)`.
+  7. **Questions-Only Separation & Cleanliness Check** *(when Mains year separation = Yes)* — confirm every written-year question is excluded (unless force-included), every user remove/include override is applied, every spoken-only-year question matches the user's decision, **zero** solution/answer/tick/hint/timestamp leaks (including inside TikZ diagrams!), `[partial]` items retained, theory/appendix excluded, sequential `Q1..QM`, and all `questions_sheet_*.jpg` pages visually clean.
+  8. **Verdict Scorecard** — `Check 1..7 | Status | Issues Found`, ending with `FINAL STATUS: PASS (Ready to Study)` or `FINAL STATUS: NEEDS FIXES (<count> issues)`.
 
 ---
 
 ## Phase 7 — Surgical Patch, Re-Verify & Clean Delivery
 
-1. For **every** issue found in Phase 6 (even minor TikZ label touches), edit `<stem>_Notes_Typed_Notes.tex`, **recompile** via the space-free build path, check `.log`, **re-render the modified PDF pages at 150 DPI**, and **visually inspect the fresh images** with `read_file` to prove the fix landed cleanly without introducing a new collision!
+1. For **every** issue found in Phase 6 (even minor TikZ label touches or a leaked tick mark on a Questions-Only diagram), edit the affected `.tex` file(s), **recompile** via the space-free build path, check `.log`, **re-render the modified PDF pages at 150 DPI**, and **visually inspect the fresh images** with `read_file` to prove the fix landed cleanly without introducing a new collision!
 2. Ensure the output directory contains **only** the clean final deliverables (no stray `.aux`, `.log`, `.out`, `.toc` files):
-   - `<stem>_Notes.pdf` (original cropped board screenshots)
-   - `<stem>_Notes_Typed_Notes.pdf` (verified compiled final PDF)
+   - `<stem>_Notes.pdf` (original full cropped board screenshots)
+   - `<stem>_Notes_Typed_Notes.pdf` (verified complete Q&A typed PDF)
    - `<stem>_Notes_Typed_Notes.tex` (complete compilable LaTeX source)
-3. Present a concise summary with clickable `file:///` links, page/bookmark/diagram counts, `[unclear]` / `[clipped]` / `[Check]` / `[Audio]` totals, key teacher slips & voice-resolved items, and the final **Verification Audit Scorecard**.
+   - `<stem>_Questions_Only.pdf` *(when Mains year separation = Yes)* (verified clean yearless practice sheet)
+   - `<stem>_Questions_Only.tex` *(when Mains year separation = Yes)* (clean LaTeX source)
+3. Present a concise summary with clickable `file:///` links, page/bookmark/diagram counts, `[unclear]` / `[clipped]` / `[Check]` / `[Audio]` totals, key teacher slips & voice-resolved items, the **Mains Year Separation summary** (included `Q#`, excluded written-year questions, spoken-year decisions, user overrides), and the final **Verification Audit Scorecard**.

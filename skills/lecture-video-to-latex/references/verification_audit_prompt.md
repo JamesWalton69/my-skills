@@ -13,6 +13,8 @@ FILES:
 - Original board PNGs (`p01.png`..`p<N>.png`): `<PAGES_DIR>`
 - Full audio transcript (`transcript.txt`): `<AUDIO_FULL_TXT>` (if audio stream present)
 - Targeted high-accuracy audio checks (`windows_transcript.txt`, `small` model): `<AUDIO_CHECKS_TXT>` (if audio stream present)
+- Clean Questions-Only PDF & TeX (if Mains year separation = Yes): `<QUESTIONS_PDF>`, `<QUESTIONS_TEX>`, `<MANIFEST_JSON>`
+- User overrides (if any): `<USER_OVERRIDES>`
 - Audit render dir: `<AUDIT_DIR>`
 
 Execute ALL checks independently:
@@ -46,8 +48,16 @@ Execute ALL checks independently:
 6. PDF VISUAL & FORMATTING CHECK:
    Inspect ALL contact sheets (`typed_sheet_*.jpg`) plus full-res renders of Title/TOC, Key Formulas, and Page Coverage Audit `longtable`. Check for clipped/overflowing equations (`Overfull \hbox`), broken glyphs, `??` references (distinguishing literal teacher `T = ??` notation from broken refs!), empty/orphan pages, bad page breaks, and TOC link accuracy.
 
-7. VERDICT:
-   - Output an exact scorecard table: `Check 1..6 | Status (PASS/FAIL) | Issues Found`
+7. QUESTIONS-ONLY PDF SEPARATION & CLEANLINESS CHECK (only when Mains year separation = Yes):
+   Compare `<QUESTIONS_PDF>` + `<QUESTIONS_TEX>` + `<MANIFEST_JSON>` against the full notes PDF, original board PNGs, and `<USER_OVERRIDES>`:
+   - **Year filter accuracy:** Confirm NO question with a written exam year (e.g., `2023`, `2022`, `JEE Main 2024`) leaked in unless explicitly force-included by the user. Confirm NO question without a written year was accidentally dropped unless excluded by a user remove override or spoken-only-year user decision.
+   - **Spoken-only year compliance:** Confirm every question with `written_year=none` and `spoken_year!=none` carries an explicit user decision (`user_decided=true`).
+   - **Question-type filter:** Confirm pure theory derivations, formulas, and unrelated appendix flashes are excluded, while valid `partial_question` setups ARE included with a clean `[partial]` marker.
+   - **Zero solution/spoilers leak:** Confirm NO solution steps, NO boxed answers, NO answer keys, NO `[Check]`/`[Audio]` notes, NO video timestamps or `[p.X]`, NO extra blank solve workspace, and inspect TikZ diagrams visually to confirm NO solved currents/charges, correct-option ticks/circles, or final-answer labels leaked into the diagrams!
+   - **Numbering & layout:** Confirm sequential `Q1., Q2., ..., QM.`, crisp compact spacing, and inspect ALL `questions_sheet_*.jpg` pages visually.
+
+8. VERDICT:
+   - Output an exact scorecard table: `Check 1..6` (or `Check 1..7` when separation = Yes) `| Status (PASS/FAIL) | Issues Found`
    - Report exact surgical `.tex` fixes needed for ANY failed or minor-polish issue (do NOT edit `.tex` directly if acting as an independent read-only auditor — let the parent apply, recompile, re-render the fixed pages at 150 DPI, and visually confirm!).
    - End with a final line: `FINAL STATUS: PASS (Ready to Study)` or `FINAL STATUS: NEEDS FIXES (<count> issues)`.
 ```

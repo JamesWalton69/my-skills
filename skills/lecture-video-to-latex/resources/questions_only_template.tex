@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,mathtools,physics,bm}
+\usepackage[margin=1.7cm,headheight=14pt,headsep=12pt]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,angles,quotes,patterns,decorations.pathmorphing}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+% ==============================================================================
+% Clean Exam-Sheet Palette (Questions-Only PDF — no solutions, hints, or tags)
+% ==============================================================================
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{slate}{HTML}{475569}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{unclearred}{HTML}{A61C1C}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  pdftitle={__DOC_TITLE__},
+  pdfauthor={Clean Practice Question Sheet}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+
+% Sequential compact question counter: Q1., Q2., ...
+% No answer blanks, no source timestamps, no solution hints.
+\newcounter{qcount}
+\newcommand{\examq}{%
+  \stepcounter{qcount}%
+  \par\vspace{7pt}%
+  \noindent{\color{navy}\textbf{Q\theqcount.}}\hspace{0.5em}%
+}
+\newcommand{\examqpartial}{%
+  \stepcounter{qcount}%
+  \par\vspace{7pt}%
+  \noindent{\color{navy}\textbf{Q\theqcount.}}\hspace{0.35em}%
+  {\footnotesize\color{slate}\textbf{[partial]}}\hspace{0.5em}%
+}
+\newcommand{\qsep}{\par\vspace{5pt}{\color{rulegray}\hrule height 0.35pt}\vspace{2pt}}
+
+% ==============================================================================
+% Minimal Running Header & Footer (no video timestamps or audit metadata)
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textbf{__SHORT_TITLE__} --- Practice Questions}
+\fancyfoot[C]{\footnotesize\color{slate}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{{\color{rulegray}\hrule width\headwidth height\headrulewidth \vskip-\headrulewidth}}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\color{slate}Page \thepage}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+% Compact exam-sheet header banner
+\begin{center}
+  {\Large\bfseries\color{navy} __DOC_TITLE__}\\[2pt]
+  {\footnotesize\color{slate} Clean Practice Question Sheet}\\[4pt]
+  {\color{navy}\hrule height 0.9pt}
+\end{center}
+\vspace{4pt}
+
+% ==============================================================================
+% Clean Questions (insert ONLY included unspoiled questions here)
+% Rules:
+%   - Use \examq before each complete question (and \examqpartial for partial/setup-only).
+%   - Use \qsep between questions for crisp compact separation.
+%   - Keep diagrams/circuits/graphs/options belonging to the question ONLY
+%     (strip solved current/charge values, answer ticks, circles, or final hints).
+%   - NO solutions, NO boxed answers, NO [Check], NO [Audio], NO timestamps,
+%     NO [p.X], NO Key Formulas, NO Appendix, NO Page Coverage Audit, NO blank solve space.
+% ==============================================================================
+
+% \examq A particle of mass $m$ ...
+% \qsep
+
+% \examqpartial A parallel-plate capacitor with a dielectric slab ...
+
+\end{document}
