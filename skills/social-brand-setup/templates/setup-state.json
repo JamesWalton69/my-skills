@@ -52,5 +52,11 @@
       "status": "pending",
       "provider": null
     }
+  },
+  "browser_context": {
+    "kind": null,
+    "context_id": null,
+    "cache_reset_status": "pending",
+    "privacy_protection_status": "pending"
   }
 }

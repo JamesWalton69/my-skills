@@ -45,6 +45,19 @@ class Helpers(unittest.TestCase):
             validate(state)
         del state["optional_services"]
         self.assertTrue(validate(state))  # v2 compatibility
+    def test_browser_context(self):
+        state = json.loads((ROOT / "templates" / "setup-state.json").read_text())
+        self.assertTrue(validate(state))
+        browser = state["browser_context"]
+        browser["kind"] = "host_integrated"
+        browser["cache_reset_status"] = "completed"
+        self.assertTrue(validate(state))
+        browser["privacy_protection_status"] = "invisible"
+        with self.assertRaises(ValueError):
+            validate(state)
+        del state["browser_context"]
+        self.assertTrue(validate(state))  # earlier state compatibility
+
     def test_state(self):
         state = json.loads((ROOT / "templates" / "setup-state.json").read_text())
         self.assertTrue(validate(state))

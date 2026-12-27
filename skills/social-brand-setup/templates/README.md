@@ -4,7 +4,7 @@
 
 ## Brand and browser
 - Primary Gmail: {{gmail}}
-- Brave profile: {{verified_profile}}
+- Browser kind / authorized context: {{verified_browser_context}}
 - Created / last verified: {{timestamps}}
 - Brand kit: [[Brand Kit]]
 - Research: [[Research/Niche Rankings]]

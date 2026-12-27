@@ -49,6 +49,14 @@ def validate(state):
             if requested is False and status != "skipped":
                 raise ValueError("Declined service must be skipped")
             statuses.append(status)
+    browser = state.get("browser_context")
+    if browser is not None:
+        if not isinstance(browser, dict) or set(browser) != {"kind", "context_id", "cache_reset_status", "privacy_protection_status"}:
+            raise ValueError("Invalid browser context metadata")
+        for field in ("kind", "context_id"):
+            if browser[field] is not None and not isinstance(browser[field], str):
+                raise ValueError("Invalid browser context identifier")
+        statuses.extend([browser["cache_reset_status"], browser["privacy_protection_status"]])
     if any(s not in STATUS for s in statuses):
         raise ValueError("Invalid status")
     return True

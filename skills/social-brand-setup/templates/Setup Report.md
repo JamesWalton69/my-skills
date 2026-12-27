@@ -1,6 +1,6 @@
 # Setup Report
 - Brand / research recommendation / confidence:
-- Verified Gmail and Brave profile (no secrets):
+- Verified Gmail and authorized browser context (no secrets):
 - Approved brand and asset paths:
 - Platform owner / handle / public URL / ID / account type / status:
 - Buffer plan / verified connections / publishing mode:
@@ -13,3 +13,5 @@
 
 - Object storage choice / provider / bucket / region / private access / plan limits / scoped key metadata / verification (no credential values):
 - Hark Pro choice / account identity / login method / plan / status / verification (no credentials):
+
+- Browser kind / non-secret context identifier / all-site cache reset or fresh context evidence / built-in privacy protection status / limitations:

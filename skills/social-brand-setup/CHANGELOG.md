@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.0
+- Global, host-independent skill invocation; prefer the agent's integrated browser, with authorized local browser fallback and no mandatory browser MCP or Brave.
+- Consolidated intake and master approval; execute the complete authorized run without unnecessary reprompts or artificial phase stops.
+- Object storage and Hark Pro both default to Yes, subject to explicit scoped authorization.
+- Fresh brand-specific browser context and all-site cache cleanup at new-run start; preserve active sessions during the run and unrelated profiles. Use normal built-in privacy protections, not anti-detection techniques.
+- Updated browser metadata, compatibility and acceptance tests.
+
 ## 3.0.0
 - Added independent intake choices for object storage (default Yes) and Hark Pro (default No), requiring explicit authorization before setup.
 - Added provider-neutral, private-by-default object storage provisioning and official Hark account setup modules.

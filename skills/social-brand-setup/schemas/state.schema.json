@@ -161,6 +161,36 @@
           }
         }
       }
+    },
+    "browser_context": {
+      "type": "object",
+      "required": [
+        "kind",
+        "context_id",
+        "cache_reset_status",
+        "privacy_protection_status"
+      ],
+      "properties": {
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cache_reset_status": {
+          "$ref": "#/$defs/status"
+        },
+        "privacy_protection_status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "$defs": {
