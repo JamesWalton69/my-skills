@@ -1,0 +1,44 @@
+{
+  "schema_version": 4,
+  "brand_slug": null,
+  "target_email": null,
+  "brave_profile": null,
+  "updated_at": null,
+  "last_checkpoint": "intake",
+  "approvals": {},
+  "phases": {
+    "intake": "pending",
+    "research": "pending",
+    "brand_kit": "pending",
+    "preflight": "pending",
+    "accounts": "pending",
+    "buffer": "pending",
+    "verification": "pending"
+  },
+  "accounts": {
+    "youtube": {
+      "status": "pending"
+    },
+    "instagram": {
+      "status": "pending"
+    },
+    "threads": {
+      "status": "pending"
+    }
+  },
+  "buffer": {
+    "status": "pending",
+    "channels": {
+      "youtube": "pending",
+      "instagram": "pending",
+      "threads": "pending"
+    },
+    "api_key_status": "skipped"
+  },
+  "attempts": [],
+  "blockers": [],
+  "research": {
+    "sources": [],
+    "coverage": {}
+  }
+}
