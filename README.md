@@ -8,7 +8,9 @@ A personal collection of reusable **Agent Skills** (`SKILL.md`) for social brand
 
 | Skill | Summary | Entry Point |
 |---|---|---|
-| **`social-brand-setup`** | Resumable, approval-gated 6-phase workflow to research a niche, generate a brand kit + avatar/banner assets, set up/configure YouTube, Instagram, and Threads profiles, connect them to Buffer, and optionally issue a Buffer API key with independent live verification. | [`skills/social-brand-setup/SKILL.md`](skills/social-brand-setup/SKILL.md) |
+| **`social-brand-setup`** | Exhaustive Shorts niche research, branding, social profiles, Buffer and optional object storage/Hark Pro; integrated or parent-only installation. | [`skills/social-brand-setup/SKILL.md`](skills/social-brand-setup/SKILL.md) |
+| **`hark-pro-setup`** | Standalone Hark Pro account setup or optional child of social-brand-setup. | [`skills/hark-pro-setup/SKILL.md`](skills/hark-pro-setup/SKILL.md) |
+| **`object-storage-setup`** | Standalone private object storage provisioning or optional child of social-brand-setup. | [`skills/object-storage-setup/SKILL.md`](skills/object-storage-setup/SKILL.md) |
 | **`faceless-youtube`** | Unified creator strategy & local video production skill combining `faceless-creator` (2026–2027 YPP compliance, market/RPM math, hooks, packaging, audits) and `faceless-shorts` ($0 code-rendered vertical Shorts in 6 visual styles using Three.js, headless Chrome, Kokoro TTS, Whisper timing, and FFmpeg). | [`skills/faceless-youtube/SKILL.md`](skills/faceless-youtube/SKILL.md) |
 | **`stream-clips`** | Finds top livestreams/VODs by topic, transcribes audio locally with Whisper, flags volume and chat spikes, selects viral moments (`reaction`, `skill`, `funny`, `reveal`, `take`, `tip`, `story`), and exports 9:16 captioned clips (`stack`, `crop`, `blur` at `-14 LUFS`) with `POSTING.md` metadata. | [`skills/stream-clips/SKILL.md`](skills/stream-clips/SKILL.md) |
 | **`historium-studio`** | End-to-end 3D-world / 2D-character animated historical & invention story Shorts studio (`3dfaceless` / Remotion + R3F + Three.js, Lite/Full lighting) with Cloud API TTS (`-14 LUFS`), automated logic/framing gates, Backblaze B2 upload, Activepieces queue table sync, Buffer multi-platform publishing, and pre/post-flight verification. | [`skills/historium-studio/SKILL.md`](skills/historium-studio/SKILL.md) |
@@ -27,6 +29,11 @@ my-skills/
 ├── README.md
 └── skills/
     ├── social-brand-setup/
+    │   ├── SKILL.md
+    │   └── references/        # includes bundled optional service workflows
+    ├── hark-pro-setup/
+    │   └── SKILL.md
+    ├── object-storage-setup/
     │   └── SKILL.md
     ├── faceless-youtube/
     │   ├── SKILL.md
@@ -82,7 +89,11 @@ npx skills add JamesWalton69/my-skills -g
 
 # Or install a single skill
 npx skills add JamesWalton69/my-skills --skill social-brand-setup -g
+npx skills add JamesWalton69/my-skills --skill hark-pro-setup -g
+npx skills add JamesWalton69/my-skills --skill object-storage-setup -g
 ```
+
+Each optional service skill works independently without the parent. The parent works without installing either child (bundled equivalent modules); if installed, it can delegate to the child using the same approved context. Update standalone and bundled instruction copies together; the parent includes a parity test.
 
 ### Manual Installation
 
@@ -100,7 +111,7 @@ Copy any folder from `skills/<skill-name>/` into your agent's skills directory:
 
 ## Requirements by Skill
 
-- **`social-brand-setup`**: A coding agent with filesystem/shell access plus browser automation (`browse` / browser MCP) for live account setup, or **guided mode** checklists when browser control is unavailable.
+- **`social-brand-setup`, `hark-pro-setup`, `object-storage-setup`**: Authorized integrated browser or local browser controls and private filesystem access for live setup, or guided mode if unavailable. No mandatory Brave or browser MCP. Each skill can be installed separately.
 - **`faceless-youtube`**: Python `3.10+`, Node.js `20+`/`22+`, FFmpeg, Chrome/Edge (`scripts/setup.sh` or `setup.bat` installs `kokoro-onnx` and `faster-whisper`).
 - **`stream-clips`**: Python `3.9+`, FFmpeg, Deno or Node.js (`python scripts/streamclips.py setup` installs local Whisper, OpenCV, Pillow, and `yt-dlp`).
 - **`historium-studio`**: Node.js LTS (`20+`/`22+`), Python `3.10+`, FFmpeg/`ffprobe`, plus your own `Historium/.env` (Cloud TTS, Backblaze B2, Buffer, Activepieces, Discord).

@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.1.0
+- Promoted Hark Pro and object storage to self-contained standalone skills, while retaining identical bundled modules for parent-only installation.
+- Integrated calls reuse Gmail, browser context, approved scope, brand folder, state and lock; no duplicate intake, cache reset or execution.
+- Standalone calls do only the requested service, with private documentation and resumable service state. Added repository installation guidance and module-parity test.
+
 ## 4.0.0
 - Global, host-independent skill invocation; prefer the agent's integrated browser, with authorized local browser fallback and no mandatory browser MCP or Brave.
 - Consolidated intake and master approval; execute the complete authorized run without unnecessary reprompts or artificial phase stops.
