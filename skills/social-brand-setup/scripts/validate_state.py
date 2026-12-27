@@ -4,7 +4,7 @@ import sys
 
 STATUS = {"pending", "in_progress", "completed", "blocked", "failed", "skipped"}
 FORBIDDEN = {"password", "passwords", "apikey", "apikeyvalue", "token", "oauthtoken",
-             "accesstoken", "refreshtoken", "otp", "cookie", "cookies", "sessiontoken", "recoverycode", "secret"}
+             "accesstoken", "refreshtoken", "otp", "cookie", "cookies", "sessiontoken", "recoverycode", "secret", "accesskey", "accesskeyid", "secretaccesskey", "storagecredential", "storagecredentials", "clientsecret"}
 def validate(state):
     def walk(value):
         if isinstance(value, dict):
@@ -31,6 +31,24 @@ def validate(state):
     if email is not None and (not isinstance(email, str) or email.count("@") != 1 or not email.endswith("@gmail.com") or not email.split("@")[0] or any(c.isspace() for c in email)):
         raise ValueError("Expected target Gmail")
     statuses = list(state["phases"].values()) + [a.get("status") for a in state["accounts"].values()] + [state["buffer"].get("status"), state["buffer"].get("api_key_status")] + list(state["buffer"].get("channels", {}).values())
+    optional = state.get("optional_services")
+    if optional is not None:
+        if not isinstance(optional, dict) or set(optional) != {"object_storage", "hark_pro"}:
+            raise ValueError("Invalid optional services")
+        for service in optional.values():
+            if not isinstance(service, dict) or not {"requested", "status", "provider"} <= service.keys():
+                raise ValueError("Invalid optional service record")
+            requested = service["requested"]
+            if requested is not None and type(requested) is not bool:
+                raise ValueError("Invalid optional service choice")
+            if service["provider"] is not None and not isinstance(service["provider"], str):
+                raise ValueError("Invalid optional service provider")
+            status = service["status"]
+            if requested is not True and status not in {"pending", "skipped"}:
+                raise ValueError("Optional service requires explicit choice")
+            if requested is False and status != "skipped":
+                raise ValueError("Declined service must be skipped")
+            statuses.append(status)
     if any(s not in STATUS for s in statuses):
         raise ValueError("Invalid status")
     return True

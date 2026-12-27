@@ -12,3 +12,8 @@ Run with mock accounts/files or explicit authorized test accounts. Never create 
 - End audit: report every requested step as verified or explicitly blocked/failed/skipped; no post, scheduling, ongoing management.
 
 Run helper tests with Python 3.9+ via python -m unittest discover -s tests -p "test_*.py" from the skill root. These tests cover pure helpers, not live platform behavior.
+
+- V3 optional choices: display object storage Yes and Hark Pro No defaults; unanswered choices must not authorize provisioning; explicit No skips the option and creates no note.
+- Object storage: compare current provider limits, reject unexpected billing, default private, scoped credentials, no credential-bearing uploads, verify read-only or explicitly approved disposable test. Never duplicate a bucket after interruption.
+- Hark Pro: use exact Gmail and official Hark service, reuse verified existing account, no paid upgrades or email/app grants without separate authorization. Optional failures do not block verified core setup.
+- Resume v2 state: do not add accounts to completed brands without an explicit extension request.

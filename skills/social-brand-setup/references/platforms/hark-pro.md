@@ -1,0 +1,9 @@
+# Optional Hark Pro account — default intake choice No
+
+Ask independently whether the user wants a Hark Pro account. Use the official Hark service at https://hark.com/ (personal AI assistant; verify current availability and official setup at https://hark.com/using-hark). If the user names a different Hark service, verify the intended official URL before proceeding. Declined or unanswered options must not trigger signup.
+
+Check current eligibility, regional availability, official signup methods, plan and terms. Use the exact authorized Gmail and matching Brave profile. Confirm whether the intended account already exists and is owned by the user; reuse it if appropriate. Obtain scoped approval for signup or reuse. Prefer email and a fresh unique password if the official signup supports it; otherwise use the approved Google/email authentication flow. Follow ordinary registration confirmation rules and human handoff for security checks. Do not force unsupported password signup or create multiple accounts to circumvent usage limits.
+
+Default to the available free offering; no paid subscription, trial requiring payment, purchase or upgrade without separate authorization. Do not connect Gmail inbox, social accounts, calendar, banking, password vaults or other apps to Hark, grant extra permissions, import brand data, share credentials, or set up ongoing agents/automation without separate explicit scope. The initial account is the entire purpose.
+
+Verify the correct signed-in identity, account availability and actual plan. Record non-secret details in Hark Pro.md inside the brand folder, only when relevant. Save any newly generated account password or approved API key in the private brand README itself; do not create keys that were not requested, copy existing credentials or duplicate them in notes. Do not assume Hark offers API keys. On blocked signup or verification, record the blocker and continue independent core setup. No ongoing management.

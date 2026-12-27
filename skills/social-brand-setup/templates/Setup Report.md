@@ -10,3 +10,6 @@
 - Outstanding user action / resume checkpoint:
 - Private README populated (yes/no; no credential values):
 - Verification date:
+
+- Object storage choice / provider / bucket / region / private access / plan limits / scoped key metadata / verification (no credential values):
+- Hark Pro choice / account identity / login method / plan / status / verification (no credentials):

@@ -31,6 +31,20 @@ class Helpers(unittest.TestCase):
                     validate_destination(root, brand, path)
             with self.assertRaises(ValueError):
                 validate_destination(root, root, "README.md")
+    def test_optional_services(self):
+        state = json.loads((ROOT / "templates" / "setup-state.json").read_text())
+        self.assertTrue(validate(state))
+        service = state["optional_services"]["object_storage"]
+        service["status"] = "completed"
+        with self.assertRaises(ValueError):
+            validate(state)
+        service["requested"] = True
+        self.assertTrue(validate(state))
+        service["secret_access_key"] = "placeholder"
+        with self.assertRaises(ValueError):
+            validate(state)
+        del state["optional_services"]
+        self.assertTrue(validate(state))  # v2 compatibility
     def test_state(self):
         state = json.loads((ROOT / "templates" / "setup-state.json").read_text())
         self.assertTrue(validate(state))

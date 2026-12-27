@@ -38,4 +38,19 @@
 - Key name / permissions / scope / created / expiry / read-only verification:
 - Additional non-secret details: [[Buffer]]
 
-Do not store temporary confirmation codes, existing Google passwords, cookies or session tokens. Merge into an existing approved private README rather than overwriting it.
+## Optional infrastructure (include only when approved)
+### Object storage
+- Provider / account email / login method:
+- Generated account password (if created):
+- Bucket / region / endpoint / privacy:
+- Access key ID / secret access key or equivalent API credential (private runtime values if created):
+- Scope / created / expiry / verification:
+- Non-secret details: [[Object Storage]]
+
+### Hark Pro
+- Account email / ID / login method:
+- Generated password (only if independently supported and created):
+- Plan / status / created / verified:
+- Non-secret details: [[Hark Pro]]
+
+Do not upload this README or credentials to either optional service. Do not store temporary confirmation codes, existing Google passwords, cookies or session tokens. Merge into an existing approved private README rather than overwriting it.

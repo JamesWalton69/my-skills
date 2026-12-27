@@ -101,6 +101,66 @@
     },
     "research": {
       "type": "object"
+    },
+    "optional_services": {
+      "type": "object",
+      "required": [
+        "object_storage",
+        "hark_pro"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "object_storage": {
+          "type": "object",
+          "required": [
+            "requested",
+            "status",
+            "provider"
+          ],
+          "properties": {
+            "requested": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "provider": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "hark_pro": {
+          "type": "object",
+          "required": [
+            "requested",
+            "status",
+            "provider"
+          ],
+          "properties": {
+            "requested": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "provider": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
     }
   },
   "$defs": {

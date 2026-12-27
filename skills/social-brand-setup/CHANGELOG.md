@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.0
+- Added independent intake choices for object storage (default Yes) and Hark Pro (default No), requiring explicit authorization before setup.
+- Added provider-neutral, private-by-default object storage provisioning and official Hark account setup modules.
+- Extended brand README, optional service notes, report, resumable state, validators and acceptance tests; retained existing brand creation scope and v2 state compatibility.
+
 ## 2.0.0
 - Creation-only scope for YouTube, Instagram, Threads and Buffer; maximum authorized autonomy.
 - Exhaustive Shorts/Reels opportunity research, scored evidence, competition and feasibility checks.

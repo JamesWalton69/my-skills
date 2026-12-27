@@ -1,0 +1,15 @@
+# Optional object storage — default intake choice Yes
+
+Purpose: initial infrastructure for storing brand media/assets, not a recurring uploader or automation system. Ask whether the user wants it. Yes is the suggested default, not authorization. If declined, skip with no account, bucket, credential or note creation.
+
+## Provider discovery and approval
+Use existing authorized infrastructure if suitable; otherwise compare current official offerings such as Cloudflare R2, Backblaze B2, Supabase Storage or other suitable S3-compatible services. Check current pricing, free storage/requests/egress, region, S3 compatibility, payment-card requirements, hard spending controls, eligibility and terms. Do not invent free-tier limits or promise zero charges. Prefer a private, suitable free or already-authorized plan; disclose any variable fees, trial expiry or mandatory billing method before proceeding. Ask for the provider only when preference or risk matters. Never enter payment information, activate billable resources, subscribe, or upgrade without explicit separate authorization.
+
+Propose exact provider/account, brand-specific bucket/container, region, visibility, required credentials and permission scope, cost limits, and verification steps in the master approval. Recheck designated Gmail and Brave context. Use email/password with unique generated password where supported; otherwise only authorized official authentication. Reuse verified owned accounts rather than duplicating them. Follow normal security handoffs.
+
+## Provision and verify
+Check for an existing intended bucket before creating. Create only approved brand-specific private bucket; do not change global account defaults, public access, other buckets or cross-brand permissions. Prefer least privilege and bucket-scoped credentials, short expiry if supported and no unnecessary admin rights. Generate only approved keys and immediately record actual values in the private brand README itself. Keep secrets out of state, logs, reports, Object Storage.md, Git and uploaded media. Never upload the credential-bearing README or backups, passwords, API keys or private unrelated documents.
+
+Verify provider, ownership, actual bucket, region, endpoint, private access and scoped credential authentication with a non-destructive read/list check when supported. Only if explicitly authorized, upload a harmless disposable test object, verify retrieval, and remove that exact test object if approved; otherwise document write capability as untested. Do not upload brand media in bulk or create public URLs by default. Record evidence and the plan/limits checked date. Handle uncertain creation by checking live state before retrying.
+
+Write Object Storage.md in the brand folder only when relevant; record provider, plan, limits, bucket name, region, endpoint, privacy, permission summary, credential metadata (no values), test results and blockers. Actual generated credentials belong only in the private README. Mark blocked if no suitable provider or user authorization. Finish after initial setup.

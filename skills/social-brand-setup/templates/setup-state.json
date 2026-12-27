@@ -40,5 +40,17 @@
   "research": {
     "sources": [],
     "coverage": {}
+  },
+  "optional_services": {
+    "object_storage": {
+      "requested": null,
+      "status": "pending",
+      "provider": null
+    },
+    "hark_pro": {
+      "requested": null,
+      "status": "pending",
+      "provider": null
+    }
   }
 }
