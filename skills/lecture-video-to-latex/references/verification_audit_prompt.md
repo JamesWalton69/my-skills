@@ -32,12 +32,14 @@ Execute ALL checks independently:
    Report every mismatch as: `Original (p.X, timestamp)` vs `Typed (p.Y)` → exact fix needed.
 
 3. AUDIO CROSS-VERIFICATION CHECK (skip only if video has no audio track):
-   Read `<AUDIO_CHECKS_TXT>` (and relevant slices of `<AUDIO_FULL_TXT>`) and cross-check against EVERY `[unclear]`, `[clipped]`, `[Check]`, toolbar-occluded problem statement, overwritten ink layer, and final boxed answer:
-   - Did the teacher speak a digit/unit/sign/statement that resolves an `[unclear]` or `[clipped]` item? Recommend replacing or supplementing with `\textcolor{audioteal}{[Audio @ HH:MM:SS: "..."]}`.
-   - Did the teacher verbally catch a board slip (`"sorry, minus sign"`, `"seventy not twenty"`, `"five centimeters"`)? Confirm the `[Check]` note captures it accurately.
-   - Did Whisper clearly mishear a math token relative to unambiguous board ink? Confirm board ink was NOT corrupted by speech.
+   Read `<AUDIO_CHECKS_TXT>` (and relevant slices of `<AUDIO_FULL_TXT>`) and cross-check against EVERY `[unclear]`, `[clipped]`, `[Check]`, toolbar-occluded or shorthand-only problem statement (e.g., dictated `"find the ordinate..."` / `"find the minimum..."`), overwritten ink layer, and final boxed answer:
+   - Verify `<AUDIO_CHECKS_TXT>` actually covers the opening dictation AND final-answer timestamps of every flagged/long problem; flag any timestamp gap so the parent can run a quick `--windows` pass.
+   - Did the teacher speak a digit/unit/sign/statement/question goal that resolves an `[unclear]`, `[clipped]`, or shorthand prompt? Recommend replacing or supplementing with `\textcolor{audioteal}{[Audio @ HH:MM:SS: "..."]}`.
+   - Did the teacher verbally catch a board slip (`"sorry, minus sign"`, `"seventy not twenty"`, `"five centimeters"`)? Confirm the `[Check]` note captures it accurately and flags the slip clearly inline.
+   - Did Whisper clearly mishear a math token relative to unambiguous board ink (e.g., `"one by one"` for `"1/e"`, `"die-tricks"` for `"directrix"`)? Confirm board ink was NOT corrupted by speech.
+   - Verify no stale `"pending audio re-check"` wording remains anywhere in the `.tex`!
    - Were any critical spoken exam shortcuts/hints completely missed?
-   List every resolution or board-vs-voice conflict with exact timestamp.
+   List every resolution, gap, or board-vs-voice conflict with exact timestamp.
 
 4. DIAGRAM & FIGURE CHECK:
    Render TikZ-heavy pages of `<TYPED_PDF>` at 150 DPI under `<AUDIT_DIR>` and inspect every image visually with `read_file` alongside the corresponding original board PNG. Flag ANY inverted, misplaced, touching, overlapping, or clipped TikZ label, or missing arrow/dimension/charge/polarity.

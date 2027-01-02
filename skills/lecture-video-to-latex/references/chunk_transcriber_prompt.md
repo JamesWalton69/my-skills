@@ -5,13 +5,13 @@ Replace placeholders (`<PDF_NAME>`, `<TOTAL_PAGES>`, `<START>`, `<END>`, `<PAGES
 ```text
 You are transcribing pages <START> to <END> of `<PDF_NAME>` (total <TOTAL_PAGES> pages) into a clean, exact, compilable LaTeX body fragment.
 
-SOURCE IMAGES (crisp PNGs):
+SOURCE IMAGES (crisp PNGs; 2-digit padded `p01.png` for `<100` pages, 3-digit padded `p001.png` for `>=100` pages):
 `<PAGES_DIR>\p<START_PAD>.png` through `p<END_PAD>.png`
-(Inspect EVERY SINGLE image using `read_file` in batches of 5–7. Check the footer strip on every image for the exact video timestamp `HH:MM:SS` and any baked-in capture footer page number.)
+(Inspect EVERY SINGLE image using `read_file` in batches of 5–7. Check the footer strip on every image for the exact video timestamp `HH:MM:SS`, `shown` range, and any baked-in capture footer page number — noting any offset if non-class intro pages were dropped!)
 
-MATCHING CLASS AUDIO TRANSCRIPT (timestamped `faster-whisper` output for this chunk's window):
+MATCHING CLASS AUDIO TRANSCRIPT (timestamped `faster-whisper` output from `chunked_audio.py` or `--query`):
 `<AUDIO_TXT>`
-(Read this file completely with `read_file` alongside the images to cross-check spoken explanations, numbers, units, signs, toolbar-occluded statements, and verbal corrections!)
+(Read this file completely with `read_file` alongside the images to cross-check spoken explanations, numbers, units, signs, toolbar-occluded statements, dictated questions, exam years, and verbal corrections!)
 
 OUTPUT FILE (write LaTeX body fragment ONLY — NO `\documentclass`, NO `\begin{document}`, NO `\end{document}`):
 `<OUT_FILE>`
@@ -19,7 +19,7 @@ OUTPUT FILE (write LaTeX body fragment ONLY — NO `\documentclass`, NO `\begin{
 STRICT RULES:
 1. ZERO OMISSIONS: Inspect and account for EVERY SINGLE page `<START>..<END>`. Never summarize, skip, or write "...similarly..." or "...remaining problems omitted...".
 2. MERGE SCROLLING OVERLAPS: Consecutive pages showing the same problem scrolling or being completed → merge into ONE clean, complete, ordered problem without duplicating lines, keeping ALL intermediate algebra steps!
-3. EXACT MATH FIDELITY: Preserve every sign, exponent, subscript, superscript, fraction, integral limit, vector arrow (`\vec{}` / `\hat{i},\hat{j},\hat{k}`), unit, angle, and constant EXACTLY as written. If ink is genuinely illegible or occluded, mark `\textcolor{unclearred}{[unclear: best guess?]}`; if cut off by a frame edge, mark `\textcolor{unclearred}{[clipped: ...]}`.
+3. EXACT MATH FIDELITY: Preserve every sign, exponent, subscript, superscript, fraction, integral limit, vector arrow (`\vec{}` / `\hat{i},\hat{j},\hat{k}`), unit, angle, and constant EXACTLY as written (watch for cursive handwriting lookalikes such as `x` vs `n`/`\eta` or `r` vs `p` and confirm with context + audio). If ink is genuinely illegible or occluded, mark `\textcolor{unclearred}{[unclear: best guess?]}`; if cut off by a frame edge, mark `\textcolor{unclearred}{[clipped: ...]}`.
 4. TEACHER SLIPS & AUDIO CROSS-CHECK:
    - Do NOT silently change what the teacher wrote. Keep written board math verbatim and add `\textcolor{checkamber}{[Check: ...]}` beside any likely sign, unit, or algebra slip (note overwritten ink layers when visible, e.g., red over white!).
    - Use `<AUDIO_TXT>` to **cross-verify** ambiguous ink (`10 cm` vs `100 cm`, `1/20` vs `1/70`, `Z` vs `2`, `e` vs `c`), recover toolbar-occluded problem wording, and capture important verbal exam tips/shortcuts — cite as `\textcolor{audioteal}{[Audio @ HH:MM:SS: "..."]}`.

@@ -27,7 +27,10 @@ import subprocess
 import sys
 import tempfile
 import time
+import wave
 from typing import Optional
+
+import numpy as np
 
 
 def fmt_ts(sec: float) -> str:
@@ -83,7 +86,8 @@ def extract_windows_from_tex(tex_path: str, pad: float) -> list[tuple[float, flo
     Scan a .tex file for subsections/blocks containing [unclear, [clipped, or [Check
     and extract the video timestamps (HH:MM:SS) from their headings.
     """
-    txt = open(tex_path, encoding="utf-8").read()
+    with open(tex_path, encoding="utf-8") as f:
+        txt = f.read()
     # Split on \subsection{ or \subsection*{ while keeping headers
     parts = re.split(r"(?=\\subsection\*?\{)", txt)
     raw_windows: list[tuple[float, float, str]] = []
@@ -102,11 +106,13 @@ def extract_windows_from_tex(tex_path: str, pad: float) -> list[tuple[float, flo
         if not times:
             continue
         t0, t1 = min(times), max(times)
-        # Keep individual targeted slices reasonable (if range > 6 min, sample start & end)
+        # Keep individual targeted slices reasonable; for long problems sample opening
+        # dictation AND at least the final 65 s before page capture (final answer).
         short_title = re.sub(r"\\subsection\*?\{|\}", "", hdr_line)[:60].strip()
+        end_back = max(pad, 65.0)
         if t1 - t0 > 360:
             raw_windows.append((max(0.0, t0 - pad), t0 + pad, f"{short_title} (start)"))
-            raw_windows.append((max(0.0, t1 - pad), t1 + pad, f"{short_title} (end)"))
+            raw_windows.append((max(0.0, t1 - end_back), t1 + pad, f"{short_title} (end)"))
         else:
             raw_windows.append((max(0.0, t0 - pad), t1 + pad, short_title))
     return merge_windows(raw_windows, gap=12.0)
@@ -126,6 +132,13 @@ def probe_audio_duration(video_path: str) -> tuple[bool, float]:
     has_audio = bool(info.get("streams"))
     dur = float(info.get("format", {}).get("duration", 0.0))
     return has_audio, dur
+
+
+def load_wav_float32(wav_path: str) -> np.ndarray:
+    """Load 16 kHz mono 16-bit PCM WAV directly into float32 numpy array (bypasses PyAV version quirks)."""
+    with wave.open(wav_path, "rb") as wf:
+        raw = wf.readframes(wf.getnframes())
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
 def extract_wav(video_path: str, wav_path: str, start: Optional[float] = None, end: Optional[float] = None) -> None:
@@ -158,7 +171,8 @@ def load_whisper(model_name: str, device: str, threads: int):
 
 
 def query_transcript(json_path: str, range_spec: str, pad: float, out_txt: Optional[str] = None) -> int:
-    data = json.load(open(json_path, encoding="utf-8"))
+    with open(json_path, encoding="utf-8") as f:
+        data = json.load(f)
     segs = data.get("segments", [])
     windows = parse_windows(range_spec)
     lines: list[str] = []
@@ -198,7 +212,7 @@ def main() -> int:
     ap.add_argument("--keep-wav", action="store_true", help="Keep temporary extracted 16kHz WAV file.")
     ap.add_argument("--windows", help="Targeted time windows, e.g. '00:45:50-00:46:40,02:07:00-02:08:50'.")
     ap.add_argument("--from-tex", help="Auto-build targeted windows from [unclear]/[clipped]/[Check] blocks in a .tex file.")
-    ap.add_argument("--pad", type=float, default=30.0, help="Seconds of padding around queried/flagged windows (default: 30).")
+    ap.add_argument("--pad", type=float, default=45.0, help="Seconds of padding around queried/flagged windows (default: 45).")
     ap.add_argument("--query", help="Query an existing transcript.json instead of transcribing audio.")
     ap.add_argument("--range", dest="query_range", help="Time range(s) for --query mode, e.g. '00:16:00-00:49:30'.")
     ap.add_argument("--out-txt", help="Optional output file path for --query mode.")
@@ -249,7 +263,7 @@ def main() -> int:
             extract_wav(args.video, wav_path)
             print("Running faster-whisper (VAD enabled to skip silences)...", flush=True)
             segs, info = model.transcribe(
-                wav_path,
+                load_wav_float32(wav_path),
                 language=lang,
                 task=args.task,
                 beam_size=beam,
@@ -281,7 +295,7 @@ def main() -> int:
                 extract_wav(args.video, wav_path, start=w0, end=w1)
                 txt_lines.append(f"\n=== Window {wi}/{len(targeted_windows)}: {fmt_ts(w0)} - {fmt_ts(w1)} ({lbl}) ===")
                 segs, info = model.transcribe(
-                    wav_path,
+                    load_wav_float32(wav_path),
                     language=lang,
                     task=args.task,
                     beam_size=beam,
